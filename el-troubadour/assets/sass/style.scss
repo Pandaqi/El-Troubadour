@@ -636,3 +636,608 @@ h1 {
 .album-link-bandcamp {
 	background-position-x: -360px;
 }
+
+
+//
+// MEDIA EMBEDS (audio/video shortcodes)
+//
+.media-figure
+{
+	margin: 20px 0;
+}
+
+.media-embed
+{
+	display: block;
+	max-width: 100%;
+}
+
+.media-embed-audio
+{
+	width: 100%;
+}
+
+.media-embed-video
+{
+	width: 100%;
+	height: auto;
+	border-radius: 10px;
+	background-color: #000;
+}
+
+.media-caption
+{
+	margin-top: 6px;
+	font-size: 14px;
+	opacity: 0.8;
+	text-align: center;
+}
+
+
+//
+// MUSIC PLAYER
+//
+.mp
+{
+	--mp-bg: #232120;
+	--mp-fg: #F3F3F3;
+	--mp-muted: rgba(243, 243, 243, 0.66);
+	--mp-accent: #F3F3F3;
+	color: var(--mp-fg);
+}
+
+.mp-inline
+{
+	background-color: var(--mp-bg);
+	border-radius: 10px;
+	padding: 12px;
+	margin: 15px 0;
+	box-shadow: 0 3px 14px rgba(35, 33, 32, 0.25);
+}
+
+.mp-inline[hidden]
+{
+	display: none;
+}
+
+.mp-head
+{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.mp-now
+{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+
+.mp-cover
+{
+	width: 52px;
+	height: 52px;
+	flex: none;
+	border-radius: 6px;
+	object-fit: cover;
+	background-color: rgba(243, 243, 243, 0.12);
+}
+
+.mp-meta
+{
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.mp-eyebrow
+{
+	font-family: $header-font, Arial, cursive;
+	font-size: 16px;
+	font-weight: bold;
+	line-height: 1;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--mp-muted);
+}
+
+.mp-title
+{
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.25;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.mp-album
+{
+	font-size: 12px;
+	line-height: 1.35;
+	color: var(--mp-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.mp-album:hover
+{
+	text-decoration: underline;
+}
+
+.mp-seek-wrap
+{
+	margin: 8px 0 2px;
+}
+
+.mp-seek
+{
+	width: 100%;
+	margin: 0;
+	accent-color: var(--mp-accent);
+	cursor: pointer;
+}
+
+.mp-controls
+{
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.mp-btn
+{
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	flex: none;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background-color: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.mp-btn:hover
+{
+	background-color: rgba(243, 243, 243, 0.14);
+}
+
+.mp-btn:active
+{
+	transform: scale(0.94);
+}
+
+.mp-btn svg
+{
+	width: 20px;
+	height: 20px;
+}
+
+.mp-btn-play
+{
+	width: 46px;
+	height: 46px;
+	background-color: var(--mp-fg);
+	color: var(--mp-bg);
+}
+
+.mp-btn-play:hover
+{
+	background-color: #fff;
+	transform: scale(1.05);
+}
+
+.mp-btn-play svg
+{
+	width: 24px;
+	height: 24px;
+}
+
+.mp-btn-small
+{
+	width: 32px;
+	height: 32px;
+}
+
+.mp-btn-small svg
+{
+	width: 18px;
+	height: 18px;
+}
+
+.mp-btn[data-state="play"] .mp-icon-pause,
+.mp-btn[data-state="pause"] .mp-icon-play,
+.mp-btn[data-state="on"] .mp-icon-muted,
+.mp-btn[data-state="muted"] .mp-icon-volume
+{
+	display: none;
+}
+
+.mp-time
+{
+	margin-left: 4px;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	color: var(--mp-muted);
+	white-space: nowrap;
+}
+
+.mp-time-sep
+{
+	margin: 0 3px;
+}
+
+.mp-volume
+{
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	margin-left: auto;
+}
+
+.mp-volume-range
+{
+	width: 64px;
+	margin: 0;
+	accent-color: var(--mp-accent);
+	cursor: pointer;
+}
+
+.mp-queue-wrap
+{
+	margin-top: 10px;
+	padding-top: 8px;
+	border-top: 1px solid rgba(243, 243, 243, 0.16);
+}
+
+.mp-queue-label
+{
+	margin-bottom: 4px;
+	font-family: $header-font, Arial, cursive;
+	font-size: 16px;
+	font-weight: bold;
+	line-height: 1;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--mp-muted);
+}
+
+.mp-queue
+{
+	max-height: 220px;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+	scrollbar-width: thin;
+}
+
+.mp-track
+{
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	width: 100%;
+	padding: 6px;
+	border: 0;
+	border-radius: 5px;
+	background-color: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 14px;
+	text-align: left;
+	cursor: pointer;
+}
+
+.mp-track:hover
+{
+	background-color: rgba(243, 243, 243, 0.1);
+}
+
+.mp-track.is-active
+{
+	background-color: rgba(243, 243, 243, 0.16);
+}
+
+.mp-track-num
+{
+	width: 2ch;
+	flex: none;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	color: var(--mp-muted);
+}
+
+.mp-track.is-active .mp-track-num
+{
+	color: var(--mp-accent);
+}
+
+.mp-track-name
+{
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.mp-track-empty
+{
+	padding: 6px;
+	font-size: 14px;
+	color: var(--mp-muted);
+}
+
+.mp-noscript
+{
+	margin: 8px 0 0;
+	font-size: 12px;
+	color: var(--mp-muted);
+}
+
+.mp-dock
+{
+	position: fixed;
+	right: 16px;
+	bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+	z-index: 120;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 8px;
+}
+
+.mp-dock[hidden]
+{
+	display: none;
+}
+
+.mp-panel
+{
+	width: min(340px, calc(100vw - 24px));
+	max-height: calc(100vh - 32px);
+	padding: 12px;
+	overflow-y: auto;
+	border-radius: 12px;
+	background-color: var(--mp-bg);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.mp-dock[data-open="false"] .mp-panel
+{
+	display: none;
+}
+
+.mp-dock[data-open="true"] .mp-fab
+{
+	display: none;
+}
+
+.mp-fab
+{
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background-color: var(--mp-bg);
+	color: var(--mp-fg);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+	cursor: pointer;
+}
+
+.mp-fab:hover
+{
+	transform: scale(1.06);
+}
+
+.mp-fab svg
+{
+	width: 26px;
+	height: 26px;
+}
+
+.mp-fab::after
+{
+	content: "";
+	position: absolute;
+	top: 7px;
+	right: 7px;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background-color: var(--mp-accent);
+	opacity: 0;
+	transition: opacity 0.2s;
+}
+
+.mp-dock[data-playing="true"] .mp-fab::after
+{
+	opacity: 1;
+}
+
+.mp-dock .mp-cover
+{
+	width: 44px;
+	height: 44px;
+}
+
+.mp-dock .mp-title
+{
+	font-size: 15px;
+}
+
+.mp-link-btn
+{
+	display: inline-block;
+	margin-top: 6px;
+	padding: 2px 0;
+	border: 0;
+	background-color: transparent;
+	color: var(--mp-muted);
+	font: inherit;
+	font-size: 12px;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+@media all and (max-width: 500px)
+{
+	.mp-inline
+	{
+		padding: 10px;
+	}
+
+	.mp-cover
+	{
+		width: 44px;
+		height: 44px;
+	}
+
+	.mp-title
+	{
+		font-size: 15px;
+	}
+
+	.mp-volume
+	{
+		margin-left: 0;
+	}
+
+	.mp-volume-range
+	{
+		width: 54px;
+	}
+
+	.mp-time
+	{
+		margin-left: auto;
+	}
+
+	.mp-dock
+	{
+		right: 12px;
+		bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+	}
+}
+
+
+//
+// ACCESSIBILITY & OVERFLOW FIXES
+//
+.sr-only
+{
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.skip-link
+{
+	position: absolute;
+	top: -100px;
+	left: 8px;
+	z-index: 300;
+	padding: 8px 12px;
+	border-radius: 5px;
+	background-color: $color-black;
+	color: $color-white;
+	text-decoration: none;
+}
+
+.skip-link:focus
+{
+	top: 8px;
+}
+
+:focus-visible
+{
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+.button-reset
+{
+	border: 0;
+	padding: 0;
+	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+.header-title
+{
+	font-family: $header-font, Arial, cursive;
+	font-size: 2em;
+	font-weight: bold;
+	line-height: 1.2;
+}
+
+@media all and (max-width: 500px)
+{
+	.header-title
+	{
+		font-size: 16px;
+	}
+}
+
+html, body
+{
+	overflow-x: clip;
+}
+
+.main-content
+{
+	overflow-wrap: break-word;
+}
+
+.main-content iframe,
+.main-content video,
+.main-content audio
+{
+	max-width: 100%;
+}
+
+.main-content pre
+{
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.main-content table
+{
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.album-cover img
+{
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+}
+
+.footer-links
+{
+	flex-wrap: wrap;
+	gap: 8px 15px;
+}

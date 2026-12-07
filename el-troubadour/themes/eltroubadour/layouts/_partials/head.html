@@ -1,17 +1,77 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    
+
     <!--- Note this file is built into the CSS folder, so any assets the styling needs should be in static/css folder --->
     {{ $options := (dict "targetPath" "css/style.css" "outputStyle" "compressed" "transpiler" "dartsass") }}
-    {{ $style := resources.Get "sass/style.scss" | css.Sass $options | minify }}
+    {{ $style := resources.Get "sass/style.scss" | css.Sass $options | minify | fingerprint "sha256" }}
     <link rel="stylesheet" type="text/css" href="{{ $style.RelPermalink }}">
 
     {{ $favicon_url := .Site.Params.favicon }}
-    <link rel="icon"  type="image/png" href="/{{ $favicon_url }}">
-    
-	<!-- Display correct (perhaps concatenated) site title -->
-    {{ $title := print .Site.Title " | " .Title }}
-    {{ if .IsHome }}{{ $title = .Site.Title }}{{ end }}
+    <link rel="icon" type="image/png" href="/{{ $favicon_url }}">
+
+    {{ $title := printf "%s | %s" .Title .Site.Title }}
+    {{ if .IsHome }}{{ $title = printf "%s — %s" .Site.Title .Site.Params.subtitle }}{{ end }}
     <title>{{ $title }}</title>
+
+    {{ $description := "" }}
+    {{ with .Description }}{{ $description = . }}{{ end }}
+    {{ with .Params.description }}{{ $description = . }}{{ end }}
+    {{ if not $description }}
+        {{ if .IsPage }}{{ $description = .Summary | plainify }}{{ end }}
+    {{ end }}
+    {{ if not $description }}{{ $description = .Site.Params.description }}{{ end }}
+    {{ $description = $description | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | truncate 160 }}
+    <meta name="description" content="{{ $description }}">
+    <meta name="author" content="Tiamo Pastoor">
+    <meta name="theme-color" content="#232120">
+
+    {{ $canonical := .Permalink }}
+    {{ $prevURL := "" }}
+    {{ $nextURL := "" }}
+    {{ if or .IsHome (eq .Kind "section") (eq .Kind "taxonomy") (eq .Kind "term") }}
+        {{ $paginator := .Paginator }}
+        {{ if gt $paginator.PageNumber 1 }}{{ $canonical = $paginator.URL | absURL }}{{ end }}
+        {{ with $paginator.Prev }}{{ $prevURL = .URL | absURL }}{{ end }}
+        {{ with $paginator.Next }}{{ $nextURL = .URL | absURL }}{{ end }}
+    {{ end }}
+    <link rel="canonical" href="{{ $canonical }}">
+    {{ with $prevURL }}<link rel="prev" href="{{ . }}">{{ end }}
+    {{ with $nextURL }}<link rel="next" href="{{ . }}">{{ end }}
+    <link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absURL }}" title="{{ .Site.Title }}">
+
+    {{ $image := .Params.image | default "keeping_the_sunset_cover.webp" }}
+    {{ if not (or (hasPrefix $image "http://") (hasPrefix $image "https://") (hasPrefix $image "/")) }}
+        {{ $image = printf "/%s" $image }}
+    {{ end }}
+    {{ $image = $image | absURL }}
+
+    {{ $ogType := "website" }}
+    {{ if .IsPage }}{{ $ogType = "article" }}{{ end }}
+    {{ if eq .Section "albums" }}{{ $ogType = "music.album" }}{{ end }}
+
+    <meta property="og:site_name" content="{{ .Site.Title }}">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:type" content="{{ $ogType }}">
+    <meta property="og:url" content="{{ $canonical }}">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="{{ $image }}">
+    <meta property="og:image:alt" content="{{ .Title | default .Site.Title }}">
+
+    {{ if .IsPage }}
+        <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+        {{ if not .Lastmod.IsZero }}<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+        <meta property="article:author" content="Tiamo Pastoor">
+    {{ end }}
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $description }}">
+    <meta name="twitter:image" content="{{ $image }}">
+
+    <link rel="preload" href="/css/fonts/Kreon-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/css/fonts/AmaticSC-Bold.woff2" as="font" type="font/woff2" crossorigin>
+
+    {{ partial "structured-data.html" (dict "page" . "description" $description "image" $image "canonical" $canonical) }}
 </head>

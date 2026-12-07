@@ -1,0 +1,67 @@
+{{- $page := .page -}}
+{{- $library := .library -}}
+
+{{- /* What should the player play when the visitor has not started anything? */ -}}
+{{- $context := dict "type" "all" -}}
+{{- $hasInline := $page.IsHome -}}
+
+{{- if and $page.IsPage (eq $page.Section "albums") -}}
+  {{- $albumId := partial "music/album-id.html" $page -}}
+  {{- with $albumId -}}
+    {{- with index $library.byId . -}}
+      {{- $context = dict "type" "album" "albumId" $albumId -}}
+      {{- $hasInline = true -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if and $page.IsPage (or (eq $page.Section "lyrics") (eq $page.Section "tabs")) -}}
+  {{- $albumId := $page.Params.matching_album -}}
+  {{- with $albumId -}}{{- with index $library.byId . -}}
+    {{- $album := . -}}
+    {{- $wanted := $page.Params.matching_track | default $page.Title -}}
+    {{- $want := partial "music/normalize-title.html" $wanted -}}
+    {{- $trackSrc := "" -}}
+    {{- range $album.tracks -}}
+      {{- if eq (partial "music/normalize-title.html" .title) $want -}}
+        {{- $trackSrc = .src -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $trackSrc -}}
+      {{- $context = dict "type" "track" "albumId" $albumId "trackSrc" $trackSrc -}}
+    {{- else -}}
+      {{- $context = dict "type" "album" "albumId" $albumId -}}
+    {{- end -}}
+  {{- end -}}{{- end -}}
+{{- end -}}
+
+{{- $config := dict "albums" $library.albums "context" $context -}}
+<script type="application/json" id="mp-config">{{ $config | jsonify | safeJS }}</script>
+<audio data-mp-audio preload="none"></audio>
+
+<div class="mp mp-dock" data-mp-root data-mp-dock data-open="false" hidden>
+  <div class="mp-panel" id="mp-panel" role="region" aria-label="Music player">
+    <div class="mp-head">
+      <div class="mp-now">
+        <img class="mp-cover" data-mp-cover alt="" width="44" height="44" loading="lazy" decoding="async" hidden>
+        <div class="mp-meta">
+          <span class="mp-eyebrow">Now playing</span>
+          <span class="mp-title" data-mp-title>Choose a track</span>
+          <a class="mp-album" data-mp-album href="/albums/"></a>
+        </div>
+      </div>
+      <button type="button" class="mp-btn mp-btn-small" data-mp-collapse aria-label="Collapse the music player" title="Collapse">
+        {{ partial "music/icon.html" "close" }}
+      </button>
+    </div>
+
+    {{ partial "music/controls.html" (dict) }}
+
+    {{ if $hasInline }}
+      <button type="button" class="mp-link-btn" data-mp-show-inline>Show in page</button>
+    {{ end }}
+    <span class="sr-only" data-mp-status role="status" aria-live="polite"></span>
+  </div>
+
+  <button type="button" class="mp-fab" data-mp-fab aria-label="Open music player" aria-expanded="false" aria-controls="mp-panel">
+    {{ partial "music/icon.html" "note" }}
+  </button>
+</div>

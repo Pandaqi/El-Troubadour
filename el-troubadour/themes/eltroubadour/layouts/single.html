@@ -2,14 +2,24 @@
 	{{ $is_other_post := or (eq .Section "albums") (.Params.use_title_in_menu ) }}
 	{{ $is_blog_post := not $is_other_post }}
 	{{ if $is_other_post }}
+		<h1 class="sr-only">{{ .Title }}</h1>
 		{{if .Params.image }}
-			{{ partial "album-cover" (dict "context" . "tags" false) }}
+			{{ partial "album-cover" (dict "context" . "tags" false "eager" true) }}
 	    {{ end }}
     {{ else }}
     	<h1>{{ .Title }}</h1>
     {{ end }}
 
     {{ partial "tag-list-container.html" (dict "context" . "links" true) }}
+
+	{{ if eq .Section "albums" }}
+		{{ $library := partial "music/library.html" . }}
+		{{ $albumId := partial "music/album-id.html" . }}
+		{{ with $albumId }}{{ with index $library.byId . }}
+			<h2>Play the Album</h2>
+			{{ partial "music/inline.html" (dict "queue" (printf "album:%s" .id) "accent" .color "queueLabel" "Tracklist") }}
+		{{ end }}{{ end }}
+	{{ end }}
 
 	{{ if .Params.include_toc }}
 	<aside>

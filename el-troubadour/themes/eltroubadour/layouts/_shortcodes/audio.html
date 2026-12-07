@@ -1,0 +1,9 @@
+{{- partial "media-embed.html" (dict
+  "page" .Page
+  "src" (.Get "src" | default (.Get 0))
+  "type" "audio"
+  "caption" (.Get "caption")
+  "title" (.Get "title")
+  "loop" (.Get "loop")
+  "muted" (.Get "muted")
+) -}}

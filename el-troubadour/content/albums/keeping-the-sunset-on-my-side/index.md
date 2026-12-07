@@ -8,6 +8,24 @@ tags: ["Singer-Songwriter", "Guitar", "English", "Mini"]
 album_id: "keeping-the-sunset-on-my-side"
 display_tabs: true
 
+# Optional: proper titles and ordering for the files in tracks/.
+# Files not listed here are still picked up automatically.
+tracks:
+  - file: "1. Keeping the Sunset.mp3"
+    title: "Keeping the Sunset"
+  - file: "2. Make Me Feel Wanted.mp3"
+    title: "Make Me Feel Wanted"
+  - file: "3. There Is A Need.mp3"
+    title: "There Is a Need"
+  - file: "4. Dont Pretend.mp3"
+    title: "Don't Pretend"
+  - file: "5. The Mighty King Still Runs.mp3"
+    title: "The Mighty King Still Runs"
+  - file: "6. Walk Awhile With You.mp3"
+    title: "Walk Awhile With You"
+  - file: "7. On My Side.mp3"
+    title: "On My Side"
+
 urls:
   - name: webshop
     url: "https://thewaywardmelody.com/explorers/music/keeping-the-sunset-on-my-side/"

@@ -1,5 +1,7 @@
 {{ define "main" }}
 
+<h1 class="sr-only">{{ .Site.Title }} — {{ .Site.Params.subtitle }}</h1>
+
 <a class="text-center color-copy text-decoration-none text-decoration-underline_hover" href="/albums/"><h2>Latest Albums</h2></a>
 <p class="text-center">Makes music because he doesn't know what to do otherwise.</p>
 	
@@ -10,6 +12,13 @@
 		{{ partial "album-summary.html" . }}
 	{{ end }}
 </div>
+
+{{ $library := partial "music/library.html" . }}
+{{ if gt (len $library.albums) 0 }}
+<h2 class="text-center">Radio</h2>
+<p class="text-center">A random shuffle through every song I've put on this site.</p>
+{{ partial "music/inline.html" (dict "queue" "all" "label" "El Troubadour Radio" "queueLabel" "Shuffled playlist") }}
+{{ end }}
 
 <a class="text-center color-copy text-decoration-none text-decoration-underline_hover" href="/blog/"><h2>News/Blog</h2></a>
 <p class="text-center">Writes about music whenever he's too tired to make it.</p>

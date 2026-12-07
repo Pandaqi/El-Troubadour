@@ -1,0 +1,77 @@
+{{- $page := .page -}}
+{{- $type := .type | default "video" -}}
+{{- $src := .src | default "" -}}
+{{- $poster := .poster | default "" -}}
+{{- $caption := .caption | default "" -}}
+{{- $title := .title | default "" -}}
+{{- $loop := .loop -}}
+{{- $muted := .muted -}}
+
+{{- if ne $type "audio" -}}
+  {{- $type = "video" -}}
+{{- end -}}
+
+{{- /* Resolve page resources, then assets/, then leave the URL untouched. */ -}}
+{{- if and $src (not (or (hasPrefix $src "http://") (hasPrefix $src "https://") (hasPrefix $src "/"))) -}}
+  {{- with $page.Resources.GetMatch $src -}}
+    {{- $src = .RelPermalink -}}
+  {{- end -}}
+  {{- if not (hasPrefix $src "/") -}}
+    {{- with resources.Get $src -}}
+      {{- $src = .RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if and $poster (not (or (hasPrefix $poster "http://") (hasPrefix $poster "https://") (hasPrefix $poster "/"))) -}}
+  {{- with $page.Resources.GetMatch $poster -}}
+    {{- $poster = .RelPermalink -}}
+  {{- end -}}
+  {{- if not (hasPrefix $poster "/") -}}
+    {{- with resources.Get $poster -}}
+      {{- $poster = .RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $mimes := dict
+  ".mp3" "audio/mpeg"
+  ".m4a" "audio/mp4"
+  ".ogg" "audio/ogg"
+  ".oga" "audio/ogg"
+  ".opus" "audio/ogg"
+  ".wav" "audio/wav"
+  ".flac" "audio/flac"
+  ".aac" "audio/aac"
+  ".mp4" "video/mp4"
+  ".webm" "video/webm"
+  ".ogv" "video/ogg"
+  ".mov" "video/quicktime"
+  ".m4v" "video/mp4"
+-}}
+{{- $mime := index $mimes (lower (path.Ext $src)) -}}
+
+{{- if not $src -}}
+  <p class="remark"><strong>Media shortcode:</strong> add a <code>src</code> parameter.</p>
+{{- else -}}
+<figure class="media-figure">
+  {{- if eq $type "audio" -}}
+  <audio class="media-embed media-embed-audio" controls preload="metadata"{{ if $loop }} loop{{ end }}{{ if $muted }} muted{{ end }}>
+    <source src="{{ $src }}"{{ with $mime }} type="{{ . }}"{{ end }}>
+    <p>Your browser cannot play this audio. <a href="{{ $src }}">Download the file</a>.</p>
+  </audio>
+  {{- else -}}
+  <video class="media-embed media-embed-video" controls preload="metadata" playsinline{{ with $poster }} poster="{{ . }}"{{ end }}{{ if $loop }} loop{{ end }}{{ if $muted }} muted{{ end }}>
+    <source src="{{ $src }}"{{ with $mime }} type="{{ . }}"{{ end }}>
+    <p>Your browser cannot play this video. <a href="{{ $src }}">Download the file</a>.</p>
+  </video>
+  {{- end -}}
+  {{- if $title -}}
+    <figcaption class="media-caption"><strong>{{ $title }}</strong>{{ with $caption }} — {{ . }}{{ end }}</figcaption>
+  {{- else -}}
+    {{- with $caption -}}
+      <figcaption class="media-caption">{{ . | markdownify }}</figcaption>
+    {{- end -}}
+  {{- end -}}
+</figure>
+{{- end -}}

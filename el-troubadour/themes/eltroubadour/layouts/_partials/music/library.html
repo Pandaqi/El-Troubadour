@@ -1,0 +1,109 @@
+{{- /*
+  Scans every album page for audio resources.
+
+  By default:
+    - tracks are found in tracks/*.mp3 (or any audio resource in the bundle)
+    - titles come from the filenames, without their leading track number
+    - order comes from the leading number, then the filename
+
+  Optional frontmatter on the album's index.md can set proper titles/order:
+    tracks:
+      - file: "1. Keeping the Sunset.mp3"
+        title: "Keeping the Sunset"
+      - title: "Another Track"   # matched by position
+  Files not mentioned in the frontmatter are still added automatically.
+*/ -}}
+{{- $albums := slice -}}
+{{- $byId := dict -}}
+
+{{- range where .Site.RegularPages "Section" "albums" -}}
+  {{- $page := . -}}
+  {{- $audio := $page.Resources.ByType "audio" -}}
+  {{- if $audio -}}
+    {{- $albumId := partial "music/album-id.html" $page -}}
+    {{- $cover := $page.Params.image | default "defimg-placeholder.webp" -}}
+    {{- if not (or (hasPrefix $cover "http://") (hasPrefix $cover "https://") (hasPrefix $cover "/")) -}}
+      {{- $cover = printf "/%s" $cover -}}
+    {{- end -}}
+    {{- $color := $page.Params.album_border_color | default "#F3F3F3" -}}
+
+    {{- /* Natural sort: leading track number first, then filename. */ -}}
+    {{- $natural := slice -}}
+    {{- range $audio -}}
+      {{- $base := path.BaseName .Name -}}
+      {{- $order := 999999 -}}
+      {{- with findRE "^[0-9]+" $base -}}
+        {{- $order = index . 0 | int -}}
+      {{- end -}}
+      {{- $natural = $natural | append (dict "res" . "base" $base "key" (printf "%08d %s" $order (lower $base))) -}}
+    {{- end -}}
+    {{- $natural = sort $natural "key" -}}
+
+    {{- /* Apply optional frontmatter overrides in their listed order. */ -}}
+    {{- $entries := slice -}}
+    {{- $used := dict -}}
+    {{- $overrides := $page.Params.tracks -}}
+    {{- if reflect.IsSlice $overrides -}}
+      {{- range $i, $ov := $overrides -}}
+        {{- $file := "" -}}
+        {{- $title := "" -}}
+        {{- if reflect.IsMap $ov -}}
+          {{- $file = index $ov "file" | default "" -}}
+          {{- $title = index $ov "title" | default "" -}}
+        {{- else -}}
+          {{- $title = $ov -}}
+        {{- end -}}
+
+        {{- $target := false -}}
+        {{- if $file -}}
+          {{- $want := partial "music/normalize.html" $file -}}
+          {{- range $natural -}}
+            {{- if eq (partial "music/normalize.html" .base) $want -}}
+              {{- $target = .res -}}
+            {{- end -}}
+          {{- end -}}
+        {{- else if lt $i (len $natural) -}}
+          {{- $target = (index $natural $i).res -}}
+        {{- end -}}
+
+        {{- with $target -}}
+          {{- $entries = $entries | append (dict "res" . "title" $title) -}}
+          {{- $used = merge $used (dict .Name true) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- /* Add any files the frontmatter did not mention. */ -}}
+    {{- range $natural -}}
+      {{- if not (index $used .res.Name) -}}
+        {{- $entries = $entries | append (dict "res" .res "title" "") -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- $tracks := slice -}}
+    {{- range $entries -}}
+      {{- $title := .title -}}
+      {{- if not $title -}}
+        {{- $title = path.BaseName .res.Name -}}
+        {{- $title = replaceRE "^[0-9]+[ ._-]*" "" $title -}}
+        {{- $title = replace $title "_" " " -}}
+        {{- $title = replaceRE "\\s+" " " $title -}}
+        {{- $title = strings.TrimSpace $title -}}
+      {{- end -}}
+      {{- $tracks = $tracks | append (dict "title" $title "src" .res.RelPermalink) -}}
+    {{- end -}}
+
+    {{- $album := dict
+      "id" $albumId
+      "title" $page.Title
+      "url" $page.RelPermalink
+      "cover" $cover
+      "color" $color
+      "tracks" $tracks
+    -}}
+    {{- $albums = $albums | append $album -}}
+    {{- $byId = merge $byId (dict $albumId $album) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (dict "albums" $albums "byId" $byId) -}}

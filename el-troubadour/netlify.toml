@@ -3,7 +3,7 @@
   command = "hugo --gc --minify"
 
   [build.environment]
-    HUGO_VERSION = "0.122.0"
+    HUGO_VERSION = "0.153.4"
 
 [context.production.environment]
   HUGO_ENV           = "production"
@@ -28,3 +28,13 @@
   from   = "/npmjs/*"
   to     = "/npmjs/"
   status = 200
+
+[[headers]]
+  for = "/css/style.min.*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/main.bundle.min.*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

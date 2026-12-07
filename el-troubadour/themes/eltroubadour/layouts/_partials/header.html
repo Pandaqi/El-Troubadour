@@ -16,8 +16,8 @@
 <header class="bg-image-header margin-none height-l margin-bottom-negative-s">
     <div class="height-s"></div>
     <div class="block-centered">
-        <nav class="display-grid grid-columns-two gap-xs width-max-s block-center-h">
-            <a href="#" class="text-center width-maximize bg-color-black text-color-white border-radius-s font-header font-size-l brighten_hover" style="grid-column: span 2;" onclick="gotoRandomAlbum()">Random album</a>
+        <nav class="display-grid grid-columns-two gap-xs width-max-s block-center-h" aria-label="Main navigation">
+            <button type="button" class="button-reset text-center width-maximize bg-color-black text-color-white border-radius-s font-header font-size-l brighten_hover" style="grid-column: span 2;" onclick="gotoRandomAlbum()">Random album</button>
             <a href="/blog/" class="text-center width-maximize bg-color-black text-color-white border-radius-s font-header font-size-l brighten_hover">Blog</a>
             <a href="/about/" class="text-center width-maximize bg-color-black text-color-white border-radius-s font-header font-size-l brighten_hover">About</a>
             <a href="https://tiamo.bandcamp.com" class="text-center width-maximize bg-color-black text-color-white border-radius-s font-header font-size-l brighten_hover" style="grid-column: span 2;">Buy my music</a>
@@ -28,20 +28,20 @@
 {{ else }}
 
 <header class="bg-image-header-truncated text-color-white height-m margin-bottom-negative-m">
-    <nav class="display-flex flex-space-center height-xxs block-centered">
-        <a href="/" class="margin-h-xs popup_hover"><span class="icon icon-home"></span></a>
-        <a href="/albums/" class="margin-h-xs popup_hover"><span class="icon icon-albums"></span></a>
+    <nav class="display-flex flex-space-center height-xxs block-centered" aria-label="Main navigation">
+        <a href="/" class="margin-h-xs popup_hover" aria-label="Home" title="Home"><span class="icon icon-home"></span></a>
+        <a href="/albums/" class="margin-h-xs popup_hover" aria-label="All albums" title="All albums"{{ if eq .Section "albums" }} aria-current="page"{{ end }}><span class="icon icon-albums"></span></a>
         {{ if eq .Section "tabs" }}
-            <h1 class="width-maximize text-center">Tab</h1>
+            <span class="width-maximize text-center header-title">Tab</span>
         {{ else if eq .Section "lyrics" }}
-            <h1 class="width-maximize text-center">Lyrics</h1>
+            <span class="width-maximize text-center header-title">Lyrics</span>
         {{ else if eq .Section "blog" }}
-            <h1 class="width-maximize text-center">Blog</h1>
+            <span class="width-maximize text-center header-title">Blog</span>
         {{ else }}
-             <h1 class="width-maximize text-center">{{ .Title }}</h1>
+             <span class="width-maximize text-center header-title">{{ .Title }}</span>
         {{ end }}
-        <a href="/blog/" class="margin-h-xs popup_hover"><span class="icon icon-blog"></span></a>
-        <a href="/about/" class="margin-h-xs popup_hover"><span class="icon icon-about"></span></a>
+        <a href="/blog/" class="margin-h-xs popup_hover" aria-label="Blog" title="Blog"{{ if eq .Section "blog" }} aria-current="page"{{ end }}><span class="icon icon-blog"></span></a>
+        <a href="/about/" class="margin-h-xs popup_hover" aria-label="About" title="About"{{ if eq .Section "about" }} aria-current="page"{{ end }}><span class="icon icon-about"></span></a>
     </nav>
 </header>
 

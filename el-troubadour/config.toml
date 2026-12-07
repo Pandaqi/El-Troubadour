@@ -1,5 +1,6 @@
-baseurl         = "https://eltroubadour.com"
+baseurl         = "https://music.tiamopastoor.com"
 theme           = "eltroubadour"
+enableRobotsTXT = true
 title       	= "Tiamo El Troubadour"
 languageCode    = "en-US"
 summaryLength 	= 18

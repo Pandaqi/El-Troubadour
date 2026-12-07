@@ -1,8 +1,10 @@
 # El Troubadour
 
-This is the full source code / project behind [El Troubadour](https://eltroubadour.com). It's the official website of Tiamo, El Troubadour (musician).
+This is the full source code / project behind [El Troubadour](https://music.tiamopastoor.com). It's the official website of Tiamo, El Troubadour (musician).
 
 ![Top of landing page.](design/el-troubadour-header.png)
+
+NOTE: It used to have its own subdomain (eltroubadour.com). But it started getting messy (and expensive) with the nearly 15 domains I was keeping each year, so I consolidated into just a few main websites at some point.
 
 ## What Is It?
 

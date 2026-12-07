@@ -23,7 +23,7 @@
         {{ $ellipsed = true }}
     {{ end }}
     {{ if $showNumber }}
-    <li class="bg-color-black border-radius-m {{ if eq . $pag }} active{{ end }}"><a class="page-link padding-m" href="{{ .URL }}">{{ .PageNumber }}</a></li>
+    <li class="bg-color-black border-radius-m {{ if eq . $pag }} active{{ end }}"><a class="page-link padding-m" href="{{ .URL }}"{{ if eq . $pag }} aria-current="page"{{ end }}>{{ .PageNumber }}</a></li>
     {{ else if $shouldEllipse }}
     <li class="padding-m bg-color-black border-radius-m opacity-m"><span aria-hidden="true">&nbsp;&hellip;&nbsp;</span></li>
     {{ end }}

@@ -1,0 +1,12 @@
+{{- /* Returns the stable id used to connect albums, tracks, lyrics and tabs. */ -}}
+{{- $id := .Params.album_id -}}
+{{- if not $id -}}
+  {{- with .File -}}
+    {{- if eq (path.Base .Path) "index.md" -}}
+      {{- $id = path.Base .Dir -}}
+    {{- else -}}
+      {{- $id = .ContentBaseName -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $id -}}

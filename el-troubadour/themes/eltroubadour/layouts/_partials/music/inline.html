@@ -1,0 +1,32 @@
+{{- $queue := .queue | default "all" -}}
+{{- $accent := .accent | default "#F3F3F3" -}}
+{{- $label := .label | default "Now playing" -}}
+{{- $queueLabel := .queueLabel | default "Up next" -}}
+{{- $contextAlbum := "" -}}
+{{- if hasPrefix $queue "album:" -}}
+  {{- $contextAlbum = strings.TrimPrefix "album:" $queue -}}
+{{- end -}}
+<section class="mp mp-inline" data-mp-root data-mp-inline data-mp-queue="{{ $queue }}" style="--mp-accent: {{ $accent }};" aria-label="Music player">
+  <div class="mp-head">
+    <div class="mp-now">
+      <img class="mp-cover" data-mp-cover alt="" width="52" height="52" loading="lazy" decoding="async" hidden>
+      <div class="mp-meta">
+        <span class="mp-eyebrow">{{ $label }}</span>
+        <span class="mp-title" data-mp-title>Choose a track</span>
+        <a class="mp-album" data-mp-album href="/albums/"></a>
+      </div>
+    </div>
+    <button type="button" class="mp-btn mp-btn-small" data-mp-pop-out aria-label="Minimize the player to the corner" title="Minimize to corner">
+      {{ partial "music/icon.html" "popout" }}
+    </button>
+  </div>
+
+  {{ partial "music/controls.html" (dict "contextAlbum" $contextAlbum) }}
+
+  <div class="mp-queue-wrap">
+    <div class="mp-queue-label">{{ $queueLabel }}</div>
+    <ol class="mp-queue" data-mp-queue-list></ol>
+  </div>
+  <span class="sr-only" data-mp-status role="status" aria-live="polite"></span>
+  <noscript><p class="mp-noscript">Enable JavaScript to use the in-page player.</p></noscript>
+</section>

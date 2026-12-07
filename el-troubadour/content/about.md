@@ -17,9 +17,9 @@ I love [singer-songwriter stuff](/tags/singer-songwriter), small songs with just
 
 But due to the health issues I'll explain below, I also make [instrumental](/tags/instrumental) music from time to time.
 
-I love [folk/pop/rock](/tags/folk-pop-rock)---the stomping your foot, shouting along, breaking your guitar strings kind.
+I love [folk/pop/rock](/tags/)---the stomping your foot, shouting along, breaking your guitar strings kind.
 
-But I also grew up in the theatre, creating a love for [musical theatre songs](/tags/musical-theatre). I'm just as likely to start belting "Empty Chairs at Empty Tables" as I am to sing some obscure Mumford & Sons song.
+But I also grew up in the theatre, creating a love for [musical theatre songs](/tags/). I'm just as likely to start belting "Empty Chairs at Empty Tables" as I am to sing some obscure Mumford & Sons song.
 
 Though these last two categories currently don't have any album yet, due to those darn health issues.
 
@@ -41,7 +41,7 @@ Because of those health issues, I've decided to hedge my bets!
 
 I work as a general freelance artist, also writing, drawing, designing, and more.
 
-To view an overview of all my work, visit my [Portfolio](https://rodepanda.com).
+To view an overview of all my work, visit my [Portfolio](https://portfolio.tiamopastoor.com).
 
 My game studio has a separate website: [Pandaqi](https://pandaqi.com).
 
@@ -55,7 +55,7 @@ To actually earn an income, I run a [huge online store](https://thewaywardmelody
 
 Email is the magic word!
 
-Ask me anything at [harmonize@eltroubadour.com](mailto:harmonize@eltroubadour.com)
+Ask me anything at [harmonize@tiamopastoor.com](mailto:harmonize@tiamopastoor.com)
 
 **(Live) Performances?** Due to my health issues, I'm not touring or doing (live) performances. I have dreams and high hopes, obviously, but it's unlikely that will ever be a reality for me.
 

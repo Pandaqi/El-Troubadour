@@ -1,0 +1,28 @@
+{{- $contextAlbum := .contextAlbum | default "" -}}
+<div class="mp-seek-wrap">
+  <input class="mp-seek" type="range" data-mp-seek min="0" max="1000" step="1" value="0" aria-label="Seek through the track">
+</div>
+<div class="mp-controls">
+  <button type="button" class="mp-btn" data-mp-prev aria-label="Previous track" title="Previous">
+    {{ partial "music/icon.html" "prev" }}
+  </button>
+  <button type="button" class="mp-btn mp-btn-play" data-mp-play data-state="play"{{ with $contextAlbum }} data-mp-context-album="{{ . }}"{{ end }} aria-label="Play">
+    {{ partial "music/icon.html" "play" }}
+    {{ partial "music/icon.html" "pause" }}
+  </button>
+  <button type="button" class="mp-btn" data-mp-next aria-label="Next track" title="Next">
+    {{ partial "music/icon.html" "next" }}
+  </button>
+
+  <span class="mp-time">
+    <span data-mp-current>0:00</span><span class="mp-time-sep" aria-hidden="true">/</span><span data-mp-duration>0:00</span>
+  </span>
+
+  <span class="mp-volume">
+    <button type="button" class="mp-btn mp-btn-small" data-mp-mute data-state="on" aria-label="Mute">
+      {{ partial "music/icon.html" "volume" }}
+      {{ partial "music/icon.html" "muted" }}
+    </button>
+    <input class="mp-volume-range" type="range" data-mp-volume min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+  </span>
+</div>

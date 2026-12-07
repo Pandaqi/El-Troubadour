@@ -1,0 +1,13 @@
+{{- /*
+  Turns titles such as "[Tab] Keeping the Sunset", "Birds (Lyrics)"
+  or "Don't Pretend (Chords)" into "keepingthesunset", "birds",
+  "dontpretend" so lyrics/tabs pages can find their audio track.
+*/ -}}
+{{- $s := . | default "" -}}
+{{- $s = replaceRE "(?i)^\\s*\\[\\s*(tab|tabs|chords|lyrics)\\s*\\]\\s*" "" $s -}}
+{{- $s = replaceRE "(?i)\\s*\\(\\s*(lyrics|chords|tabs?|tab|lyrics\\s*&\\s*chords)\\s*\\)\\s*$" "" $s -}}
+{{- $s = replaceRE "(?i)\\s*[-–—]\\s*(lyrics|chords|tabs?|tab)\\s*$" "" $s -}}
+{{- $s = lower $s -}}
+{{- $s = replaceRE "['’]" "" $s -}}
+{{- $s = replaceRE "[^a-z0-9]" "" $s -}}
+{{- return $s -}}

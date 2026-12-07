@@ -1,11 +1,16 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ .Site.LanguageCode | default "en" }}">
     {{- partial "head.html" . -}}
     <body>
+        <a class="skip-link" href="#main">Skip to content</a>
         {{- partial "header.html" . -}}
-        <main class="main-content block-centered">
+        <main id="main" class="main-content block-centered" tabindex="-1">
         {{- block "main" . }}{{- end }}
         </main>
         {{- partial "footer.html" . -}}
+        {{- $musicLibrary := partial "music/library.html" . -}}
+        {{- if gt (len $musicLibrary.albums) 0 -}}
+            {{- partial "music/player.html" (dict "page" . "library" $musicLibrary) -}}
+        {{- end -}}
     </body>
 </html>

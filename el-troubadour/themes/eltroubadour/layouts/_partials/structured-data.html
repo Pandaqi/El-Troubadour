@@ -1,0 +1,126 @@
+{{- $page := .page -}}
+{{- $description := .description -}}
+{{- $image := .image -}}
+{{- $canonical := .canonical | default $page.Permalink -}}
+{{- $site := $page.Site -}}
+{{- $personId := printf "%s#person" $site.BaseURL -}}
+{{- $websiteId := printf "%s#website" $site.BaseURL -}}
+
+{{- $person := dict
+  "@type" "Person"
+  "@id" $personId
+  "name" "Tiamo Pastoor"
+  "alternateName" "Tiamo, el Troubadour"
+  "url" ($site.BaseURL | absURL)
+  "image" ("tiamopastoor.webp" | absURL)
+-}}
+
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" $websiteId
+  "url" $site.BaseURL
+  "name" $site.Title
+  "description" $site.Params.description
+  "inLanguage" "en-US"
+  "publisher" (dict "@id" $personId)
+-}}
+
+{{- $graph := slice $person $website -}}
+
+{{- $entity := dict
+  "@type" "WebPage"
+  "@id" (printf "%s#webpage" $canonical)
+  "url" $canonical
+  "name" $page.Title
+  "description" $description
+  "inLanguage" "en-US"
+  "isPartOf" (dict "@id" $websiteId)
+-}}
+
+{{- if and $page.IsPage (eq $page.Section "albums") -}}
+  {{- $albumId := partial "music/album-id.html" $page -}}
+  {{- $library := partial "music/library.html" $page -}}
+  {{- $album := dict
+    "@type" "MusicAlbum"
+    "@id" (printf "%s#album" $page.Permalink)
+    "name" $page.Title
+    "url" $page.Permalink
+    "description" $description
+    "image" $image
+    "byArtist" (dict "@id" $personId)
+    "datePublished" ($page.Date.Format "2006-01-02")
+    "inLanguage" "en-US"
+    "isPartOf" (dict "@id" $websiteId)
+  -}}
+  {{- with $albumId -}}
+    {{- with index $library.byId . -}}
+      {{- $album = merge $album (dict "numTracks" (len .tracks)) -}}
+      {{- $tracks := slice -}}
+      {{- range $i, $track := .tracks -}}
+        {{- $tracks = $tracks | append (dict
+          "@type" "MusicRecording"
+          "name" $track.title
+          "url" (printf "%s#track-%d" $page.Permalink (add $i 1))
+          "audio" (dict "@type" "AudioObject" "contentUrl" ($track.src | absURL))
+        ) -}}
+      {{- end -}}
+      {{- $album = merge $album (dict "track" $tracks) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $entity = $album -}}
+{{- else if and $page.IsPage (eq $page.Section "blog") -}}
+  {{- $entity = dict
+    "@type" "BlogPosting"
+    "@id" (printf "%s#article" $page.Permalink)
+    "headline" $page.Title
+    "description" $description
+    "image" $image
+    "url" $page.Permalink
+    "datePublished" ($page.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" ($page.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "author" (dict "@id" $personId)
+    "publisher" (dict "@id" $personId)
+    "mainEntityOfPage" (dict "@id" $page.Permalink)
+    "inLanguage" "en-US"
+    "isPartOf" (dict "@id" $websiteId)
+  -}}
+{{- else if and $page.IsPage (or (eq $page.Section "lyrics") (eq $page.Section "tabs")) -}}
+  {{- $songName := $page.Title -}}
+  {{- $songName = replaceRE "(?i)^\\s*\\[\\s*(tab|tabs|chords|lyrics)\\s*\\]\\s*" "" $songName -}}
+  {{- $songName = replaceRE "(?i)\\s*\\(\\s*(lyrics|chords|tabs?|tab|lyrics\\s*&\\s*chords)\\s*\\)\\s*$" "" $songName -}}
+  {{- $isPartOf := dict "@id" $websiteId -}}
+  {{- with $page.Params.matching_album -}}
+    {{- $albums := where $page.Site.RegularPages "Params.album_id" . -}}
+    {{- with $albums -}}
+      {{- with index . 0 -}}
+        {{- $isPartOf = dict "@type" "MusicAlbum" "@id" (printf "%s#album" .Permalink) "name" .Title "url" .Permalink -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $entity = dict
+    "@type" "MusicComposition"
+    "@id" (printf "%s#composition" $page.Permalink)
+    "name" $songName
+    "url" $page.Permalink
+    "description" $description
+    "composer" (dict "@id" $personId)
+    "lyricist" (dict "@id" $personId)
+    "inLanguage" "en-US"
+    "isPartOf" $isPartOf
+  -}}
+{{- end -}}
+
+{{- $graph = $graph | append $entity -}}
+
+{{- if $page.IsPage -}}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $site.BaseURL) -}}
+  {{- with $page.Section -}}
+    {{- with $site.GetPage . -}}
+      {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" $page.Title "item" $page.Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+{{- end -}}
+
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

@@ -1,0 +1,20 @@
+{{- $name := . -}}
+{{- if eq $name "play" -}}
+<svg class="mp-icon mp-icon-play" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+{{- else if eq $name "pause" -}}
+<svg class="mp-icon mp-icon-pause" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor"/></svg>
+{{- else if eq $name "prev" -}}
+<svg class="mp-icon mp-icon-prev" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 5h2v14H6zm3 7 9-7v14z" fill="currentColor"/></svg>
+{{- else if eq $name "next" -}}
+<svg class="mp-icon mp-icon-next" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M16 5h2v14h-2zM6 5l9 7-9 7z" fill="currentColor"/></svg>
+{{- else if eq $name "volume" -}}
+<svg class="mp-icon mp-icon-volume" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+{{- else if eq $name "muted" -}}
+<svg class="mp-icon mp-icon-muted" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+{{- else if eq $name "close" -}}
+<svg class="mp-icon mp-icon-close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+{{- else if eq $name "popout" -}}
+<svg class="mp-icon mp-icon-popout" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M9 5H5v14h14v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{{- else if eq $name "note" -}}
+<svg class="mp-icon mp-icon-note" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M9 17V6l10-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="2.4" fill="currentColor"/><circle cx="17" cy="15" r="2.4" fill="currentColor"/></svg>
+{{- end -}}

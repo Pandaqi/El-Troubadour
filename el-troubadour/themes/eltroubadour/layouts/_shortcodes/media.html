@@ -1,0 +1,20 @@
+{{- $src := .Get "src" | default (.Get 0) | default "" -}}
+{{- $type := .Get "type" | default "" -}}
+{{- $audioExts := slice ".mp3" ".m4a" ".ogg" ".oga" ".opus" ".wav" ".flac" ".aac" ".weba" -}}
+{{- if not $type -}}
+  {{- if in $audioExts (lower (path.Ext $src)) -}}
+    {{- $type = "audio" -}}
+  {{- else -}}
+    {{- $type = "video" -}}
+  {{- end -}}
+{{- end -}}
+{{- partial "media-embed.html" (dict
+  "page" .Page
+  "src" $src
+  "type" $type
+  "poster" (.Get "poster")
+  "caption" (.Get "caption")
+  "title" (.Get "title")
+  "loop" (.Get "loop")
+  "muted" (.Get "muted")
+) -}}
