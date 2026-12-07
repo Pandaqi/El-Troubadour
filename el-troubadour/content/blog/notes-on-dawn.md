@@ -3,7 +3,7 @@ title: "Notes on Dawn"
 date: 2021-06-11T10:59:43+02:00
 draft: false
 
-image: "dawn-cover.jpg"
+image: "dawn-cover.webp"
 tags: ["Album Diary"]
 include_toc: true
 ---

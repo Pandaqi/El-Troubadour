@@ -3,7 +3,7 @@ title: "Notes on 'A Ship to Something'"
 date: 2022-01-24T19:30:33+02:00
 draft: false
 
-image: "a_ship_to_something.webp"
+image: "a-ship-to-something.webp"
 tags: ["Album Diary"]
 include_toc: true
 ---

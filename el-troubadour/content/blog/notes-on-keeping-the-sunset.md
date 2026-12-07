@@ -3,7 +3,7 @@ title: "Notes on 'Keeping the Sunset on my Side'"
 date: 2021-06-21T23:13:25+02:00
 draft: false
 
-image: "keeping_the_sunset_cover.webp"
+image: "keeping-the-sunset-cover.webp"
 tags: ["Album Diary"]
 include_toc: true
 ---

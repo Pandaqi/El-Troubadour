@@ -1,6 +1,6 @@
-import { shuffleTagColors } from "./shuffleTagColors";
-import { enableTablesOfContents } from "./tableOfContents";
-import { initMusicPlayer } from "./musicPlayer";
+import { shuffleTagColors } from "./shuffle-tag-colors";
+import { enableTablesOfContents } from "./table-of-contents";
+import { initMusicPlayer } from "./music-player";
 
 enableTablesOfContents();
 shuffleTagColors();

@@ -2,7 +2,7 @@
 title: "Is it Too Much to Ask"
 date: 2022-01-10T15:19:53+02:00
 draft: false
-image: "is_it_too_much_to_ask.webp"
+image: "is-it-too-much-to-ask.webp"
 album_border_color: "#F62F2C"
 tags: ["Singer-Songwriter", "Guitar", "English", "Mini"]
 album_id: "is-it-too-much-to-ask"
@@ -37,7 +37,7 @@ Or visit [Is it Too Much to Ask](https://distrokid.com/hyperfollow/tiamoeltrouba
 Use the widget below to listen to the album, right on this website. If you like the music, support me by buying the album (on BandCamp), or streaming the music on your favourite streaming service!
 
 <div style="text-align:center;">
-	<iframe style="border: 0; width: 300px; height: 637px;" src="https://bandcamp.com/EmbeddedPlayer/album=2559292155/size=large/bgcol=ffffff/linkcol=0687f5/transparent=true/" seamless><a href="https://tiamo.bandcamp.com/album/is-it-too-much-to-ask">Is it Too Much to Ask? by Tiamo, el Troubadour</a></iframe>
+	<iframe loading="lazy" title="Bandcamp album player" style="border: 0; width: 300px; height: 637px;" src="https://bandcamp.com/EmbeddedPlayer/album=2559292155/size=large/bgcol=ffffff/linkcol=0687f5/transparent=true/" seamless><a href="https://tiamo.bandcamp.com/album/is-it-too-much-to-ask">Is it Too Much to Ask? by Tiamo, el Troubadour</a></iframe>
 </div>
 
 ## More Info

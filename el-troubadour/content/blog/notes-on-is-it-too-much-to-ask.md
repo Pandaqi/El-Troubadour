@@ -3,7 +3,7 @@ title: "Notes on 'Is It Too Much to Ask'"
 date: 2022-01-20T19:30:33+02:00
 draft: false
 
-image: "is_it_too_much_to_ask.webp"
+image: "is-it-too-much-to-ask.webp"
 tags: ["Album Diary"]
 include_toc: true
 ---

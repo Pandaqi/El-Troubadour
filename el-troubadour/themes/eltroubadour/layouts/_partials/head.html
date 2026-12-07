@@ -40,7 +40,7 @@
     {{ with $nextURL }}<link rel="next" href="{{ . }}">{{ end }}
     <link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absURL }}" title="{{ .Site.Title }}">
 
-    {{ $image := .Params.image | default "keeping_the_sunset_cover.webp" }}
+    {{ $image := .Params.image | default "keeping-the-sunset-cover.webp" }}
     {{ if not (or (hasPrefix $image "http://") (hasPrefix $image "https://") (hasPrefix $image "/")) }}
         {{ $image = printf "/%s" $image }}
     {{ end }}
@@ -70,8 +70,14 @@
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $image }}">
 
-    <link rel="preload" href="/css/fonts/Kreon-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/css/fonts/AmaticSC-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/css/fonts/kreon-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/css/fonts/amatic-sc-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/css/fonts/amatic-sc-bold.woff2" as="font" type="font/woff2" crossorigin>
+    {{ if .IsHome }}
+        <link rel="preload" as="image" href="/css/header.webp" fetchpriority="high">
+    {{ else }}
+        <link rel="preload" as="image" href="/css/header-truncated.webp" fetchpriority="high">
+    {{ end }}
 
     {{ partial "structured-data.html" (dict "page" . "description" $description "image" $image "canonical" $canonical) }}
 </head>

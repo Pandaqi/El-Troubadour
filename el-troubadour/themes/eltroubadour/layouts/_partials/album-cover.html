@@ -3,9 +3,9 @@
 {{ $img := $context.Params.image }}
 {{ $links := or .links false }}
 {{ $loading := cond (eq .eager true) "eager" "lazy" }}
-<div class="album-cover margin-none min-width-m padding-m border-radius-m position-relative width-maximize brighten_hover" style="background-color: {{ $border_color }}; z-index: 0;" >
+<div class="album-cover margin-none min-width-m padding-m corner-radius-l position-relative width-maximize brighten-hover z-index-base" style="background-color: {{ $border_color }};" >
     <div class="inset-shadow-l bg-color-transparent">
-        <img class="position-relative width-maximize" style="z-index: -1;" src="/{{ $img }}" alt="{{ $context.Title }}" loading="{{ $loading }}" decoding="async"{{ if eq $loading "eager" }} fetchpriority="high"{{ end }} />
+        <img class="position-relative width-maximize z-index-below" src="/{{ $img }}" alt="{{ $context.Title }}" width="1024" height="1024" loading="{{ $loading }}" decoding="async"{{ if eq $loading "eager" }} fetchpriority="high"{{ end }} />
     </div>
     {{ if .tags }}
         {{ partial "tag-list-container.html" (dict "context" $context "links" $links) }}

@@ -1,20 +1,26 @@
-{{ $type := cond (in .Section "tabs") "tab" "misc" }}
-{{ $img_src := .Params.image }}
+{{ $page := . }}
+{{ $eager := false }}
+{{ if reflect.IsMap . }}
+	{{ $page = .page }}
+	{{ $eager = .eager }}
+{{ end }}
+{{ $type := cond (in $page.Section "tabs") "tab" "misc" }}
+{{ $img_src := $page.Params.image }}
 {{ if not $img_src }}
-	{{ $img_src = cond (in .Params.tags "Tab") .Site.Params.defTab .Site.Params.defBlog }}
+	{{ $img_src = cond (in $page.Params.tags "Tab") $page.Site.Params.defTab $page.Site.Params.defBlog }}
 {{ end }}
 
-<a href="{{ .RelPermalink }}" class="dont-randomize">
-	<article class="border-radius-m padding-m summary-type-{{ $type }}">
+<a href="{{ $page.RelPermalink }}" class="dont-randomize">
+	<article class="corner-radius-l padding-m summary-type-{{ $type }}">
 		<div class="display-flex gap-m">
 			<div>
-				<img class="border-radius-m width-max-s width-maximize-phone" src="/{{ $img_src }}" alt="{{ .Title }}" loading="lazy" decoding="async" />
+				<img class="corner-radius-l width-max-s width-maximize-phone" src="/{{ $img_src }}" alt="{{ $page.Title }}" loading="{{ if $eager }}eager{{ else }}lazy{{ end }}" decoding="async" />
 			</div>
 
 			<div>
-				{{ partial "tag-list-container.html" (dict "context" . "links" false) }}
+				{{ partial "tag-list-container.html" (dict "context" $page "links" false) }}
 				<!-- Display summary, but with HTML tags safely removed, and an ellipsis if truncated -->
-				<p>{{ .Summary | plainify | safeHTML }}{{ if .Truncated }} ... {{end}} </p>
+				<p>{{ $page.Summary | plainify | safeHTML }}{{ if $page.Truncated }} ... {{end}} </p>
 			</div>
 		</div>
 	</article>

@@ -1,12 +1,12 @@
 {{- $queue := .queue | default "all" -}}
-{{- $accent := .accent | default "#F3F3F3" -}}
+{{- $accent := .accent | default "" -}}
 {{- $label := .label | default "Now playing" -}}
 {{- $queueLabel := .queueLabel | default "Up next" -}}
 {{- $contextAlbum := "" -}}
 {{- if hasPrefix $queue "album:" -}}
   {{- $contextAlbum = strings.TrimPrefix "album:" $queue -}}
 {{- end -}}
-<section class="mp mp-inline" data-mp-root data-mp-inline data-mp-queue="{{ $queue }}" style="--mp-accent: {{ $accent }};" aria-label="Music player">
+<section class="mp mp-inline" data-mp-root data-mp-inline data-mp-queue="{{ $queue }}"{{ with $accent }} style="--mp-accent: {{ . }};"{{ end }} aria-label="Music player">
   <div class="mp-head">
     <div class="mp-now">
       <img class="mp-cover" data-mp-cover alt="" width="52" height="52" loading="lazy" decoding="async" hidden>
@@ -21,7 +21,7 @@
     </button>
   </div>
 
-  {{ partial "music/controls.html" (dict "contextAlbum" $contextAlbum) }}
+  {{ partial "music/controls.html" (dict "contextAlbum" $contextAlbum "queue" $queue) }}
 
   <div class="mp-queue-wrap">
     <div class="mp-queue-label">{{ $queueLabel }}</div>

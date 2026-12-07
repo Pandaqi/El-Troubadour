@@ -1,167 +1,184 @@
-//
+@use "tokens" as *;
+
+// ===========================================================================
 // FONTS
-//
-$header-font: "Amatic SC";
-$body-font: "Kreon";
-$color-black: #232120;
-$color-white: #F3F3F3;
-
+// ===========================================================================
 @font-face {
-    font-family: $header-font;
-    src: url('fonts/AmaticSC-Bold.woff2') format('woff2');
-    font-weight: bold;
+    font-family: $font-header;
+    src: $font-file-header-bold format('woff2');
+    font-weight: $font-weight-heading;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: $header-font;
-    src: url('fonts/AmaticSC-Regular.woff2') format('woff2');
+    font-family: $font-header;
+    src: $font-file-header-regular format('woff2');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: $body-font;
-    src: url('fonts/Kreon-Regular.woff2') format('woff2');
+    font-family: $font-body;
+    src: $font-file-body-regular format('woff2');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: $body-font;
-    src: url('fonts/Kreon-Bold.woff2') format('woff2');
-    font-weight: bold;
+    font-family: $font-body;
+    src: $font-file-body-bold format('woff2');
+    font-weight: $font-weight-heading;
     font-style: normal;
     font-display: swap;
 }
 
-//
+// ===========================================================================
 // CORE
-//
-* 
+// ===========================================================================
+*
 {
 	box-sizing: border-box;
-	transition: background-color 0.2s, filter 0.2s, transform 0.2s;
+	transition: $transition-interactive;
 }
 
-body, html 
+body, html
 {
-	width: 100%;
-	height: 100%;
-	padding: 0;
-	margin: 0;
+	width: $size-full;
+	height: $size-full;
+	padding: $space-0;
+	margin: $space-0;
 
-	font-family: $body-font, Calibri, serif;
-    font-weight: 300;
-	color: $color-black;
+	font-family: $font-body, $font-body-fallback;
+	font-weight: $font-weight-light;
+	color: $color-ink;
 }
 
-body 
+body
 {
-    background-image: url(bg-pattern.webp);
-    background-position-x: center;
-    background-repeat: repeat;
+	background-image: $asset-background;
+	background-position-x: center;
+	background-repeat: repeat;
 }
 
-.block-centered 
+// ---------------------------------------------------------------------------
+// Utilities: layout and colour
+// ---------------------------------------------------------------------------
+.block-centered
 {
 	margin: auto;
-	max-width: 430px;
-	padding-left: 0.5em;
-	padding-right: 0.5em;
+	max-width: $size-block-max;
+	padding-left: $space-half-em;
+	padding-right: $space-half-em;
 }
 
 .margin-none
 {
-	margin: 0;
+	margin: $space-0;
 }
 
 .text-color-white
 {
-	color: $color-white;
+	color: $color-text-white;
 }
 
 .remove-list-styles
 {
 	list-style-type: none;
-	margin-left: 0px;
-	padding-left: 0px;
+	margin-left: $space-0;
+	padding-left: $space-0;
 }
 
 .bg-color-black
 {
-	background-color: $color-black;
+	background-color: $color-ink;
 }
 
 .font-header
 {
-	font-family: $header-font
+	font-family: $font-header;
 }
 
 .font-body
 {
-	font-family: $body-font
+	font-family: $font-body;
 }
+
+.font-size-xs { font-size: $font-size-xs; }
+.font-size-s { font-size: $font-size-s; }
+.font-size-m { font-size: $font-size-m; }
+.font-size-l { font-size: $font-size-l; }
+.font-size-xl { font-size: $font-size-xl; }
+.font-size-2xl { font-size: $font-size-2xl; }
+.font-size-3xl { font-size: $font-size-3xl; }
+.font-size-4xl { font-size: $font-size-4xl; }
+
+.corner-radius-xs { border-radius: $corner-radius-xs; }
+.corner-radius-s { border-radius: $corner-radius-s; }
+.corner-radius-m { border-radius: $corner-radius-m; }
+.corner-radius-l { border-radius: $corner-radius-l; }
+.corner-radius-xl { border-radius: $corner-radius-xl; }
+.corner-radius-round { border-radius: $corner-radius-round; }
 
 .min-width-m
 {
-	min-width: 200px;
+	min-width: $size-min-width-m;
 }
 
 .width-max-s
 {
-	max-width: 175px;
+	max-width: $size-max-width-s;
 }
 
 .width-max-l
 {
-	max-width: 500px;
+	max-width: $size-max-width-l;
 }
 
 .height-xxs
 {
-	height: 50px;
+	height: $size-height-xxs;
 }
 
 .height-s
 {
-	height: 200px;
+	height: $size-height-s;
 }
 
 .height-sm
 {
-	height: 275px;
+	height: $size-height-sm;
 }
 
 .height-m
 {
-	height: 350px;
+	height: $size-height-m;
 }
 
 .height-l
 {
-	height: 500px;
+	height: $size-height-l;
 }
 
 .margin-bottom-negative-s
 {
-	margin-bottom: -150px;
+	margin-bottom: $space-negative-150;
 }
 
 .margin-bottom-negative-m
 {
-	margin-bottom: -300px;
+	margin-bottom: $space-negative-300;
 }
 
-img 
+img
 {
-	max-width: 100%;
+	max-width: $size-full;
+	height: auto;
 }
 
-a 
+a
 {
 	text-decoration: none;
 	color: inherit;
@@ -169,30 +186,13 @@ a
 
 .margin-h-xs
 {
-	margin-left: 5px;
-	margin-right: 5px;
-}
-
-.font-size-s
-{
-	font-size: 12px;
+	margin-left: $space-5;
+	margin-right: $space-5;
 }
 
 .opacity-m
 {
-	opacity: 0.5;
-}
-
-
-
-.text-color-white
-{
-	color: white;
-}
-
-.border-radius-s 
-{
-	border-radius: 5px;
+	opacity: $opacity-muted;
 }
 
 .block-center-h
@@ -200,33 +200,31 @@ a
 	margin: auto;
 }
 
-
-//
+// ===========================================================================
 // HEADER & FOOTER
-//
+// ===========================================================================
 .bg-image-header
 {
-	background-image: url(header.webp);
+	background-image: $asset-header;
 	background-repeat: repeat no-repeat;
 	background-position-x: center;
 }
 
 .bg-image-header-truncated
 {
-	background-image: url(header-truncated.webp);
+	background-image: $asset-header-truncated;
 	background-repeat: repeat no-repeat;
 	background-position-x: center;
 }
 
 .bg-image-footer {
-	background-image: url(footer.webp);
+	background-image: $asset-footer;
 	background-position-x: center;
-} 
+}
 
-
-//
+// ===========================================================================
 // GRIDS & NAVIGATION
-//
+// ===========================================================================
 .display-flex
 {
 	display: flex;
@@ -239,7 +237,7 @@ a
 
 .margin-top-xs
 {
-	margin-top: 5px;
+	margin-top: $space-5;
 }
 
 .flex-center
@@ -268,58 +266,63 @@ a
 
 .grid-columns-two-flexible
 {
-	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax($size-grid-min, $size-grid-fraction));
+}
+
+.grid-column-span-2
+{
+	grid-column: span 2;
 }
 
 .gap-xs
 {
-	gap: 5px;
+	gap: $space-5;
 }
 
 .gap-m
 {
-	gap: 15px;
+	gap: $space-15;
 }
 
 .gap-l
 {
-	gap: 20px;
+	gap: $space-20;
 }
 
 .bg-color-transparent
 {
-	background-color: transparent;
+	background-color: $color-transparent;
 }
 
 .inset-shadow-l
 {
-	box-shadow: inset 0 0 50px #000000;
+	box-shadow: $shadow-inset;
 }
 
-//
+// ===========================================================================
 // CONTENT
-//
+// ===========================================================================
 .main-content
 {
-	padding-left: 0.5em;
-	padding-right: 0.5em;
+	padding-left: $space-half-em;
+	padding-right: $space-half-em;
 }
 
 .main-content > p:first-of-type {
-	font-size: 20px;
-	font-weight: 500;
+	font-size: $font-size-l;
+	font-weight: $font-weight-medium;
 }
 
 .remark {
-	background-color: #CCC;
-	border-radius: 6px;
-	padding: 10px;
+	background-color: $color-remark;
+	border-radius: $corner-radius-m;
+	padding: $space-10;
 }
 
 .example {
-	background-color: #999;
-	border-radius: 6px;
-	padding: 10px;
+	background-color: $color-example;
+	border-radius: $corner-radius-m;
+	padding: $space-10;
 }
 
 .text-center
@@ -339,25 +342,20 @@ a
 
 .width-maximize
 {
-	width: 100%;
+	width: $size-full;
 }
 
 .width-maximize-phone
 {
-	@media all and (max-width: 500px)
+	@media all and (max-width: $breakpoint-mobile)
 	{
-		width: 100%;
+		width: $size-full;
 	}
 }
 
 .padding-m
 {
-	padding: 10px;
-}
-
-.border-radius-m
-{
-	border-radius: 10px;
+	padding: $space-10;
 }
 
 .cursor-pointer
@@ -367,12 +365,7 @@ a
 
 .font-weight-bold
 {
-	font-weight: 900;
-}
-
-.font-size-l
-{
-	font-size: 200%;
+	font-weight: $font-weight-black;
 }
 
 .position-relative
@@ -380,319 +373,320 @@ a
 	position: relative;
 }
 
+.z-index-below
+{
+	z-index: $z-index-below;
+}
+
+.z-index-base
+{
+	z-index: $z-index-base;
+}
+
 .text-decoration-underline
 {
 	text-decoration-line: underline;
-	text-decoration-thickness: 2px;
+	text-decoration-thickness: $text-decoration-thickness;
 	text-decoration-style: solid;
 }
 
-
-//
+// ===========================================================================
 // EFFECTS (animations, transition, hover, etc)
-//
-.brighten_hover:hover
+// ===========================================================================
+.brighten-hover:hover
 {
-	filter: drop-shadow(0 2px 2px black) brightness(120%);
+	filter: $filter-brighten;
 }
 
-.text-decoration-underline_hover:hover
+.text-decoration-underline-hover:hover
 {
 	text-decoration-line: underline;
-	text-decoration-thickness: 2px;
+	text-decoration-thickness: $text-decoration-thickness;
 	text-decoration-style: solid;
 }
 
-.popup_hover:hover
+.popup-hover:hover
 {
-	transform: scale(1.25);
+	transform: $transform-popup;
 }
 
-//
+// ===========================================================================
 // HEADINGS
-//
-h1, h2, h3, h4, h5, h6 
+// ===========================================================================
+h1, h2, h3, h4, h5, h6
 {
-    font-family: $header-font, Arial, cursive;
-	margin: 0;
-	padding: 0;
+	font-family: $font-header, $font-header-fallback;
+	margin: $space-0;
+	padding: $space-0;
 }
 
 .main-content h2, .main-content h3
 {
-    background-image: url(sheet-music.webp);
-    background-repeat: no-repeat;
-    background-size: 680px 54px;
+	background-image: $asset-sheet-music;
+	background-repeat: no-repeat;
+	background-size: $size-sheet-music-width $size-sheet-music-height;
 
-	min-height: 50px;
+	min-height: $space-50;
 
-	padding-bottom: 0;
-    padding-left: 37px;
-    padding-right: 37px;
-	padding-top: 8px;
+	padding-bottom: $space-0;
+	padding-left: $space-37;
+	padding-right: $space-37;
+	padding-top: $space-8;
 
-	margin-top: 25px;
-    margin-bottom: -13px; /* to compensate for extra height added by background trick */
-    margin-left: -35px;
-    margin-right: -35px;
+	margin-top: $space-25;
+	margin-bottom: $space-negative-13; /* to compensate for extra height added by background trick */
+	margin-left: $space-negative-35;
+	margin-right: $space-negative-35;
 
-	font-size: 30px;
+	font-size: $font-size-2xl;
 }
 
 h1 {
-	@media all and (max-width: 500px)
+	@media all and (max-width: $breakpoint-mobile)
 	{
-		font-size: 16px;
+		font-size: $font-size-m;
 	}
 }
 
-.main-content h1 
+.main-content h1
 {
-	max-width: 350px;
+	max-width: $size-main-heading-max;
 	margin: auto;
 	text-align: center;
-	margin-top: 50px;
-	font-size: 42px;
+	margin-top: $space-50;
+	font-size: $font-size-4xl;
 }
 
-.main-content h3 
+.main-content h3
 {
-	font-size: 24px;
-	padding-top: 14px;
-	padding-left: 60px;
+	font-size: $font-size-xl;
+	padding-top: $space-14;
+	padding-left: $space-60;
 }
 
-
-
-// 
+// ===========================================================================
 // BLOG ARTICLE SUMMARIES
 // (used in lists/homepage/overviews)
-//
+// ===========================================================================
 .summary-type-misc {
-	background-color: oklch(0.8 0.1 80);
+	background-color: $color-summary-misc;
 }
 
 .summary-type-misc:hover {
-	background-color: oklch(0.8 0.1 20);
+	background-color: $color-summary-misc-hover;
 }
 
 .summary-type-tab {
-	background-color: oklch(0.8 0.1 150);
+	background-color: $color-summary-tab;
 }
 
 .summary-type-tab:hover {
-	background-color: oklch(0.8 0.1 180);
+	background-color: $color-summary-tab-hover;
 }
 
-
-
-//
+// ===========================================================================
 // ICONS
-//
+// ===========================================================================
 .icon {
 	display: inline-block;
-	width: 30px;
-	height: 30px;
-	background-image: url(icons.webp);
-	background-size: 400%;
+	width: $size-icon;
+	height: $size-icon;
+	background-image: $asset-icons;
+	background-size: $size-icon-sprite;
 }
 
 .icon-home {
-	background-position-x: 0px;
+	background-position-x: $space-0;
 }
 
 .icon-albums {
-	background-position-x: -30px;
+	background-position-x: $size-icon-offset;
 }
 
 .icon-blog {
-	background-position-x: -60px;
+	background-position-x: ($size-icon-offset * 2);
 }
 
 .icon-about {
-	background-position-x: -90px;
+	background-position-x: ($size-icon-offset * 3);
 }
 
-//
-// (RANDOMLY) COLORED LINKS
-//
-.link-colored 
+// ===========================================================================
+// (RANDOMLY) COLOURED LINKS
+// ===========================================================================
+.link-colored
 {
-	background-color: white;
-	border-radius: 5px;
+	background-color: $color-text-white;
+	border-radius: $corner-radius-s;
 	text-decoration: none;
-	color: $color-black;
+	color: $color-ink;
 	display: inline-block;
 }
 
-.link-colored:hover 
+.link-colored:hover
 {
-	filter: drop-shadow(0 2px 2px $color-black);
+	filter: $filter-link;
 }
 
 .link-red, .tag-red {
-	background-color: oklch(0.8 0.1 0);
+	background-color: $color-tag-red;
 }
 
 .link-orange, .tag-orange {
-	background-color: oklch(0.8 0.1 40);
+	background-color: $color-tag-orange;
 }
 
 .link-yellow, .tag-yellow {
-	background-color: oklch(0.8 0.1 80);
+	background-color: $color-tag-yellow;
 }
 
 .link-lime, .tag-lime {
-	background-color: oklch(0.8 0.1 120);
+	background-color: $color-tag-lime;
 }
 
 .link-turquoise, .tag-turquoise {
-	background-color: oklch(0.8 0.1 160);
+	background-color: $color-tag-turquoise;
 }
 
 .link-cyan, .tag-cyan {
-	background-color: oklch(0.8 0.1 200);
+	background-color: $color-tag-cyan;
 }
 
 .link-blue, .tag-blue {
-	background-color: oklch(0.8 0.1 240);
+	background-color: $color-tag-blue;
 }
 
 .link-purple, .tag-purple {
-	background-color: oklch(0.8 0.1 280);
+	background-color: $color-tag-purple;
 }
 
 .link-pink, .tag-pink {
-	background-color: oklch(0.8 0.1 320);
+	background-color: $color-tag-pink;
 }
 
-
-//
-// (RANDOMLY) COLORED TAGS
-// 
-.tag 
+// ===========================================================================
+// (RANDOMLY) COLOURED TAGS
+// ===========================================================================
+.tag
 {
-	padding-left: 5px;
-	padding-right: 5px;
-	border-radius: 3px;
-	text-decoration: none !important;
+	padding-left: $space-5;
+	padding-right: $space-5;
+	border-radius: $corner-radius-xs;
+	text-decoration: none;
 	white-space: nowrap;
 }
 
-.tag:hover 
+.tag:hover
 {
-	filter: drop-shadow(0 2px 2px black);
+	filter: $filter-tag;
 }
 
 .tag-neutral, .tag-date {
-	background-color: $color-black;
-	color: $color-white;
+	background-color: $color-ink;
+	color: $color-paper;
 }
 
-
-//
+// ===========================================================================
 // MUSIC PLATFORM/STORE LINKS
-//
-.album-link 
+// ===========================================================================
+.album-link
 {
 	display: block;
-	width: 60px;
-	height: 60px;
-	background-image: url(music-platform-icons.webp);
-	background-size: 800%;
-	margin-top: 20px;
+	width: $size-album-link;
+	height: $size-album-link;
+	background-image: $asset-platform-icons;
+	background-size: $size-album-link-sprite;
+	margin-top: $space-20;
 }
 
-.album-link:hover 
+.album-link:hover
 {
-	transform:scale(1.2);
-	filter: drop-shadow(0px 2px 2px #321);
+	transform: $transform-album-link;
+	filter: $filter-album-link;
 }
 
 .album-link-spotify {
-	background-position-x: 0px;
+	background-position-x: $space-0;
 }
 
 .album-link-itunes {
-	background-position-x: -60px;
+	background-position-x: $size-album-link-offset;
 }
 
 .album-link-youtube {
-	background-position-x: -120px;
+	background-position-x: ($size-album-link-offset * 2);
 }
 
 .album-link-amazon {
-	background-position-x: -180px;
+	background-position-x: ($size-album-link-offset * 3);
 }
 
 .album-link-deezer {
-	background-position-x: -240px;
+	background-position-x: ($size-album-link-offset * 4);
 }
 
 .album-link-webshop {
-	background-position-x: -300px;
+	background-position-x: ($size-album-link-offset * 5);
 }
 
 .album-link-bandcamp {
-	background-position-x: -360px;
+	background-position-x: ($size-album-link-offset * 6);
 }
 
-
-//
+// ===========================================================================
 // MEDIA EMBEDS (audio/video shortcodes)
-//
+// ===========================================================================
 .media-figure
 {
-	margin: 20px 0;
+	margin: $space-20 $space-0;
 }
 
 .media-embed
 {
 	display: block;
-	max-width: 100%;
+	max-width: $size-full;
 }
 
 .media-embed-audio
 {
-	width: 100%;
+	width: $size-full;
 }
 
 .media-embed-video
 {
-	width: 100%;
+	width: $size-full;
 	height: auto;
-	border-radius: 10px;
-	background-color: #000;
+	border-radius: $corner-radius-l;
+	background-color: $color-black;
 }
 
 .media-caption
 {
-	margin-top: 6px;
-	font-size: 14px;
-	opacity: 0.8;
+	margin-top: $space-6;
+	font-size: $font-size-s;
+	opacity: $opacity-caption;
 	text-align: center;
 }
 
-
-//
+// ===========================================================================
 // MUSIC PLAYER
-//
+// ===========================================================================
 .mp
 {
-	--mp-bg: #232120;
-	--mp-fg: #F3F3F3;
-	--mp-muted: rgba(243, 243, 243, 0.66);
-	--mp-accent: #F3F3F3;
+	--mp-bg: #{$color-player-bg};
+	--mp-fg: #{$color-player-fg};
+	--mp-muted: #{$color-player-muted};
+	--mp-accent: #{$color-player-accent};
 	color: var(--mp-fg);
 }
 
 .mp-inline
 {
 	background-color: var(--mp-bg);
-	border-radius: 10px;
-	padding: 12px;
-	margin: 15px 0;
-	box-shadow: 0 3px 14px rgba(35, 33, 32, 0.25);
+	border-radius: $corner-radius-l;
+	padding: $space-12;
+	margin: $space-15 $space-0;
+	box-shadow: $shadow-player-inline;
 }
 
 .mp-inline[hidden]
@@ -705,50 +699,50 @@ h1 {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 10px;
+	gap: $space-10;
 }
 
 .mp-now
 {
 	display: flex;
 	align-items: center;
-	gap: 10px;
-	min-width: 0;
+	gap: $space-10;
+	min-width: $space-0;
 }
 
 .mp-cover
 {
-	width: 52px;
-	height: 52px;
+	width: $size-player-cover;
+	height: $size-player-cover;
 	flex: none;
-	border-radius: 6px;
+	border-radius: $corner-radius-m;
 	object-fit: cover;
-	background-color: rgba(243, 243, 243, 0.12);
+	background-color: $color-player-cover-bg;
 }
 
 .mp-meta
 {
 	display: flex;
 	flex-direction: column;
-	min-width: 0;
+	min-width: $space-0;
 }
 
 .mp-eyebrow
 {
-	font-family: $header-font, Arial, cursive;
-	font-size: 16px;
-	font-weight: bold;
-	line-height: 1;
-	letter-spacing: 0.06em;
+	font-family: $font-header, $font-header-fallback;
+	font-size: $font-size-m;
+	font-weight: $font-weight-heading;
+	line-height: $line-height-none;
+	letter-spacing: $letter-spacing-wide;
 	text-transform: uppercase;
 	color: var(--mp-muted);
 }
 
 .mp-title
 {
-	font-size: 16px;
-	font-weight: 700;
-	line-height: 1.25;
+	font-size: $font-size-m;
+	font-weight: $font-weight-bold;
+	line-height: $line-height-title;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -756,8 +750,8 @@ h1 {
 
 .mp-album
 {
-	font-size: 12px;
-	line-height: 1.35;
+	font-size: $font-size-xs;
+	line-height: $line-height-body;
 	color: var(--mp-muted);
 	white-space: nowrap;
 	overflow: hidden;
@@ -771,13 +765,13 @@ h1 {
 
 .mp-seek-wrap
 {
-	margin: 8px 0 2px;
+	margin: $space-8 $space-0 $space-2;
 }
 
 .mp-seek
 {
-	width: 100%;
-	margin: 0;
+	width: $size-full;
+	margin: $space-0;
 	accent-color: var(--mp-accent);
 	cursor: pointer;
 }
@@ -787,7 +781,7 @@ h1 {
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
-	gap: 6px;
+	gap: $space-6;
 }
 
 .mp-btn
@@ -795,63 +789,63 @@ h1 {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 38px;
-	height: 38px;
+	width: $size-player-button;
+	height: $size-player-button;
 	flex: none;
-	padding: 0;
-	border: 0;
-	border-radius: 50%;
-	background-color: transparent;
+	padding: $space-0;
+	border: $space-0;
+	border-radius: $corner-radius-round;
+	background-color: $color-transparent;
 	color: inherit;
 	cursor: pointer;
 }
 
 .mp-btn:hover
 {
-	background-color: rgba(243, 243, 243, 0.14);
+	background-color: $color-player-button-hover;
 }
 
 .mp-btn:active
 {
-	transform: scale(0.94);
+	transform: $transform-button-active;
 }
 
 .mp-btn svg
 {
-	width: 20px;
-	height: 20px;
+	width: $size-player-icon;
+	height: $size-player-icon;
 }
 
 .mp-btn-play
 {
-	width: 46px;
-	height: 46px;
+	width: $size-player-button-play;
+	height: $size-player-button-play;
 	background-color: var(--mp-fg);
 	color: var(--mp-bg);
 }
 
 .mp-btn-play:hover
 {
-	background-color: #fff;
-	transform: scale(1.05);
+	background-color: $color-text-white;
+	transform: $transform-button-play;
 }
 
 .mp-btn-play svg
 {
-	width: 24px;
-	height: 24px;
+	width: $size-player-icon-play;
+	height: $size-player-icon-play;
 }
 
 .mp-btn-small
 {
-	width: 32px;
-	height: 32px;
+	width: $size-player-button-small;
+	height: $size-player-button-small;
 }
 
 .mp-btn-small svg
 {
-	width: 18px;
-	height: 18px;
+	width: $size-player-icon-small;
+	height: $size-player-icon-small;
 }
 
 .mp-btn[data-state="play"] .mp-icon-pause,
@@ -862,10 +856,16 @@ h1 {
 	display: none;
 }
 
+.mp-btn[data-loop="on"]
+{
+	background-color: $color-player-loop-active;
+	color: var(--mp-accent);
+}
+
 .mp-time
 {
-	margin-left: 4px;
-	font-size: 12px;
+	margin-left: $space-4;
+	font-size: $font-size-xs;
 	font-variant-numeric: tabular-nums;
 	color: var(--mp-muted);
 	white-space: nowrap;
@@ -873,49 +873,49 @@ h1 {
 
 .mp-time-sep
 {
-	margin: 0 3px;
+	margin: $space-0 $space-3;
 }
 
 .mp-volume
 {
 	display: flex;
 	align-items: center;
-	gap: 2px;
+	gap: $space-2;
 	margin-left: auto;
 }
 
 .mp-volume-range
 {
-	width: 64px;
-	margin: 0;
+	width: $size-player-range;
+	margin: $space-0;
 	accent-color: var(--mp-accent);
 	cursor: pointer;
 }
 
 .mp-queue-wrap
 {
-	margin-top: 10px;
-	padding-top: 8px;
-	border-top: 1px solid rgba(243, 243, 243, 0.16);
+	margin-top: $space-10;
+	padding-top: $space-8;
+	border-top: $border-divider;
 }
 
 .mp-queue-label
 {
-	margin-bottom: 4px;
-	font-family: $header-font, Arial, cursive;
-	font-size: 16px;
-	font-weight: bold;
-	line-height: 1;
-	letter-spacing: 0.06em;
+	margin-bottom: $space-4;
+	font-family: $font-header, $font-header-fallback;
+	font-size: $font-size-m;
+	font-weight: $font-weight-heading;
+	line-height: $line-height-none;
+	letter-spacing: $letter-spacing-wide;
 	text-transform: uppercase;
 	color: var(--mp-muted);
 }
 
 .mp-queue
 {
-	max-height: 220px;
-	margin: 0;
-	padding: 0;
+	max-height: $size-player-queue-max;
+	margin: $space-0;
+	padding: $space-0;
 	overflow-y: auto;
 	list-style: none;
 	scrollbar-width: thin;
@@ -925,41 +925,42 @@ h1 {
 {
 	display: flex;
 	align-items: baseline;
-	gap: 8px;
-	width: 100%;
-	padding: 6px;
-	border: 0;
-	border-radius: 5px;
-	background-color: transparent;
+	gap: $space-8;
+	width: $size-full;
+	padding: $space-6;
+	border: $space-0;
+	border-radius: $corner-radius-s;
+	background-color: $color-transparent;
 	color: inherit;
 	font: inherit;
-	font-size: 14px;
+	font-size: $font-size-s;
 	text-align: left;
 	cursor: pointer;
 }
 
 .mp-track:hover
 {
-	background-color: rgba(243, 243, 243, 0.1);
+	background-color: $color-player-track-hover;
 }
 
 .mp-track.is-active
 {
-	background-color: rgba(243, 243, 243, 0.16);
+	background-color: $color-player-track-active;
 }
 
 .mp-track-num
 {
-	width: 2ch;
+	width: $size-track-number;
 	flex: none;
-	font-size: 12px;
+	font-size: $font-size-xs;
 	font-variant-numeric: tabular-nums;
 	color: var(--mp-muted);
 }
 
 .mp-track.is-active .mp-track-num
 {
-	color: var(--mp-accent);
+	color: var(--mp-fg);
+	font-weight: $font-weight-bold;
 }
 
 .mp-track-name
@@ -971,28 +972,28 @@ h1 {
 
 .mp-track-empty
 {
-	padding: 6px;
-	font-size: 14px;
+	padding: $space-6;
+	font-size: $font-size-s;
 	color: var(--mp-muted);
 }
 
 .mp-noscript
 {
-	margin: 8px 0 0;
-	font-size: 12px;
+	margin: $space-8 $space-0 $space-0;
+	font-size: $font-size-xs;
 	color: var(--mp-muted);
 }
 
 .mp-dock
 {
 	position: fixed;
-	right: 16px;
-	bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-	z-index: 120;
+	right: $space-16;
+	bottom: calc($space-16 + env(safe-area-inset-bottom, #{$space-0}));
+	z-index: $z-index-dock;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-end;
-	gap: 8px;
+	gap: $space-8;
 }
 
 .mp-dock[hidden]
@@ -1002,13 +1003,13 @@ h1 {
 
 .mp-panel
 {
-	width: min(340px, calc(100vw - 24px));
-	max-height: calc(100vh - 32px);
-	padding: 12px;
+	width: min($size-player-panel, calc($size-viewport-width - $size-player-panel-gutter));
+	max-height: calc($size-viewport-height - $size-player-panel-offset);
+	padding: $space-12;
 	overflow-y: auto;
-	border-radius: 12px;
+	border-radius: $corner-radius-xl;
 	background-color: var(--mp-bg);
-	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+	box-shadow: $shadow-player-panel;
 }
 
 .mp-dock[data-open="false"] .mp-panel
@@ -1027,98 +1028,103 @@ h1 {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 56px;
-	height: 56px;
-	padding: 0;
-	border: 0;
-	border-radius: 50%;
+	width: $size-player-fab;
+	height: $size-player-fab;
+	padding: $space-0;
+	border: $space-0;
+	border-radius: $corner-radius-round;
 	background-color: var(--mp-bg);
 	color: var(--mp-fg);
-	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+	box-shadow: $shadow-player-fab;
 	cursor: pointer;
 }
 
 .mp-fab:hover
 {
-	transform: scale(1.06);
+	transform: $transform-fab;
 }
 
 .mp-fab svg
 {
-	width: 26px;
-	height: 26px;
+	width: $size-player-fab-icon;
+	height: $size-player-fab-icon;
 }
 
 .mp-fab::after
 {
 	content: "";
 	position: absolute;
-	top: 7px;
-	right: 7px;
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
+	top: $size-player-fab-dot-offset;
+	right: $size-player-fab-dot-offset;
+	width: $size-player-fab-dot;
+	height: $size-player-fab-dot;
+	border-radius: $corner-radius-round;
 	background-color: var(--mp-accent);
-	opacity: 0;
-	transition: opacity 0.2s;
+	opacity: $opacity-none;
+	transition: $transition-opacity;
 }
 
 .mp-dock[data-playing="true"] .mp-fab::after
 {
-	opacity: 1;
+	opacity: $opacity-full;
 }
 
 .mp-dock .mp-cover
 {
-	width: 44px;
-	height: 44px;
+	width: $size-player-cover-dock;
+	height: $size-player-cover-dock;
 }
 
 .mp-dock .mp-title
 {
-	font-size: 15px;
+	font-size: $font-size-compact;
+}
+
+.mp-link-btn[hidden]
+{
+	display: none;
 }
 
 .mp-link-btn
 {
 	display: inline-block;
-	margin-top: 6px;
-	padding: 2px 0;
-	border: 0;
-	background-color: transparent;
+	margin-top: $space-6;
+	padding: $space-2 $space-0;
+	border: $space-0;
+	background-color: $color-transparent;
 	color: var(--mp-muted);
 	font: inherit;
-	font-size: 12px;
+	font-size: $font-size-xs;
 	text-decoration: underline;
 	cursor: pointer;
 }
 
-@media all and (max-width: 500px)
+@media all and (max-width: $breakpoint-mobile)
 {
 	.mp-inline
 	{
-		padding: 10px;
+		padding: $space-10;
 	}
 
 	.mp-cover
 	{
-		width: 44px;
-		height: 44px;
+		width: $size-player-cover-dock;
+		height: $size-player-cover-dock;
 	}
 
 	.mp-title
 	{
-		font-size: 15px;
+		font-size: $font-size-compact;
 	}
 
 	.mp-volume
 	{
-		margin-left: 0;
+		margin-left: $space-0;
 	}
 
 	.mp-volume-range
 	{
-		width: 54px;
+		width: $size-player-range-mobile;
 	}
 
 	.mp-time
@@ -1128,57 +1134,56 @@ h1 {
 
 	.mp-dock
 	{
-		right: 12px;
-		bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+		right: $space-12;
+		bottom: calc($space-12 + env(safe-area-inset-bottom, #{$space-0}));
 	}
 }
 
-
-//
+// ===========================================================================
 // ACCESSIBILITY & OVERFLOW FIXES
-//
+// ===========================================================================
 .sr-only
 {
 	position: absolute;
-	width: 1px;
-	height: 1px;
-	padding: 0;
-	margin: -1px;
+	width: $size-sr-only;
+	height: $size-sr-only;
+	padding: $space-0;
+	margin: $space-negative-1;
 	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	clip-path: inset(50%);
+	clip: $clip-hidden;
+	clip-path: $clip-path-hidden;
 	white-space: nowrap;
-	border: 0;
+	border: $space-0;
 }
 
 .skip-link
 {
 	position: absolute;
-	top: -100px;
-	left: 8px;
-	z-index: 300;
-	padding: 8px 12px;
-	border-radius: 5px;
-	background-color: $color-black;
-	color: $color-white;
+	top: $size-skip-link-top;
+	left: $space-8;
+	z-index: $z-index-skip-link;
+	padding: $space-8 $space-12;
+	border-radius: $corner-radius-s;
+	background-color: $color-ink;
+	color: $color-paper;
 	text-decoration: none;
 }
 
 .skip-link:focus
 {
-	top: 8px;
+	top: $space-8;
 }
 
 :focus-visible
 {
-	outline: 3px solid currentColor;
-	outline-offset: 3px;
+	outline: $size-focus-outline solid currentColor;
+	outline-offset: $size-focus-offset;
 }
 
 .button-reset
 {
-	border: 0;
-	padding: 0;
+	border: $space-0;
+	padding: $space-0;
 	cursor: pointer;
 	appearance: none;
 	-webkit-appearance: none;
@@ -1186,18 +1191,21 @@ h1 {
 
 .header-title
 {
-	font-family: $header-font, Arial, cursive;
-	font-size: 2em;
-	font-weight: bold;
-	line-height: 1.2;
+	font-family: $font-header, $font-header-fallback;
+	font-size: $font-size-header-fluid;
+	font-weight: $font-weight-heading;
+	line-height: $line-height-tight;
+	text-wrap: balance;
 }
 
-@media all and (max-width: 500px)
+/* Long album titles wrap onto a second line; let the nav grow so the
+   title is never clipped at the top of the page. */
+.bg-image-header-truncated nav
 {
-	.header-title
-	{
-		font-size: 16px;
-	}
+	height: auto;
+	min-height: $size-header-nav-min;
+	padding-top: $space-4;
+	padding-bottom: $space-4;
 }
 
 html, body
@@ -1214,30 +1222,42 @@ html, body
 .main-content video,
 .main-content audio
 {
-	max-width: 100%;
+	max-width: $size-full;
 }
 
 .main-content pre
 {
-	max-width: 100%;
+	max-width: $size-full;
 	overflow-x: auto;
 }
 
 .main-content table
 {
 	display: block;
-	max-width: 100%;
+	max-width: $size-full;
 	overflow-x: auto;
 }
 
 .album-cover img
 {
-	aspect-ratio: 1 / 1;
+	aspect-ratio: $ratio-square;
 	object-fit: cover;
 }
 
 .footer-links
 {
 	flex-wrap: wrap;
-	gap: 8px 15px;
+	gap: $space-8 $space-15;
+}
+
+.tab-list li
+{
+	margin: $space-3 $space-0;
+}
+
+.tab-list a
+{
+	display: inline-block;
+	padding: $space-2 $space-6;
+	line-height: $line-height-tab;
 }

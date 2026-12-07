@@ -21,7 +21,7 @@ Used in bridge:
 ## Intro
 _Same as part 1, but now strummed as chords. Includes both verse and chorus._
 
-![Intro pluckings tab](/tab_thousandplaces_part1.png)
+![Intro pluckings tab](/tab-thousand-places-part1.png)
 
 ## Verse 1
 He’s falling on the si __ deline  

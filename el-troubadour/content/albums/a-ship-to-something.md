@@ -2,7 +2,7 @@
 title: "A Ship to Something"
 date: 2022-03-27T15:19:53+02:00
 draft: false
-image: "a_ship_to_something.webp"
+image: "a-ship-to-something.webp"
 album_border_color: "#0181b6"
 tags: ["Singer-Songwriter", "Guitar", "English", "Mini"]
 album_id: "a-ship-to-something"

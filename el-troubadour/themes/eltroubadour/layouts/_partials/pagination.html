@@ -1,13 +1,17 @@
 {{ $pag := $.Paginator }}
 {{ if gt $pag.TotalPages 1 }}
-<ul class="pagination display-flex remove-list-styles width-maximize flex-space-center font-header text-color-white font-size-l">
+<ul class="pagination display-flex remove-list-styles width-maximize flex-space-center font-header text-color-white font-size-3xl">
     {{ with $pag.First }}
-    <li class="bg-color-black border-radius-m">
+    <li class="bg-color-black corner-radius-l">
         <a href="{{ .URL }}" class="page-link padding-m" aria-label="First"><span aria-hidden="true">&laquo;&laquo;</span></a>
     </li>
     {{ end }}
-    <li class="bg-color-black border-radius-m {{ if not $pag.HasPrev }}opacity-m{{ end }}">
-    <a {{ if $pag.HasPrev }}href="{{ $pag.Prev.URL }}"{{ end }} class="page-link padding-m" aria-label="Previous"><span aria-hidden="true">&laquo;</span></a>
+    <li class="bg-color-black corner-radius-l {{ if not $pag.HasPrev }}opacity-m{{ end }}">
+    {{ if $pag.HasPrev }}
+    <a href="{{ $pag.Prev.URL }}" class="page-link padding-m" aria-label="Previous"><span aria-hidden="true">&laquo;</span></a>
+    {{ else }}
+    <span class="page-link padding-m" aria-hidden="true">&laquo;</span>
+    {{ end }}
     </li>
     {{ $ellipsed := false }}
     {{ $shouldEllipse := false }}
@@ -23,16 +27,20 @@
         {{ $ellipsed = true }}
     {{ end }}
     {{ if $showNumber }}
-    <li class="bg-color-black border-radius-m {{ if eq . $pag }} active{{ end }}"><a class="page-link padding-m" href="{{ .URL }}"{{ if eq . $pag }} aria-current="page"{{ end }}>{{ .PageNumber }}</a></li>
+    <li class="bg-color-black corner-radius-l {{ if eq . $pag }} active{{ end }}"><a class="page-link padding-m" href="{{ .URL }}"{{ if eq . $pag }} aria-current="page"{{ end }}>{{ .PageNumber }}</a></li>
     {{ else if $shouldEllipse }}
-    <li class="padding-m bg-color-black border-radius-m opacity-m"><span aria-hidden="true">&nbsp;&hellip;&nbsp;</span></li>
+    <li class="padding-m bg-color-black corner-radius-l opacity-m"><span aria-hidden="true">&nbsp;&hellip;&nbsp;</span></li>
     {{ end }}
     {{ end }}
-    <li class="bg-color-black border-radius-m {{ if not $pag.HasNext }}opacity-m{{ end }}">
-    <a {{ if $pag.HasNext }}href="{{ $pag.Next.URL }}"{{ end }} class="page-link padding-m" aria-label="Next"><span aria-hidden="true">&raquo;</span></a>
+    <li class="bg-color-black corner-radius-l {{ if not $pag.HasNext }}opacity-m{{ end }}">
+    {{ if $pag.HasNext }}
+    <a href="{{ $pag.Next.URL }}" class="page-link padding-m" aria-label="Next"><span aria-hidden="true">&raquo;</span></a>
+    {{ else }}
+    <span class="page-link padding-m" aria-hidden="true">&raquo;</span>
+    {{ end }}
     </li>
     {{ with $pag.Last }}
-    <li class="bg-color-black border-radius-m">
+    <li class="bg-color-black corner-radius-l">
         <a href="{{ .URL }}" class="page-link padding-m" aria-label="Last"><span aria-hidden="true">&raquo;&raquo;</span></a>
     </li>
     {{ end }}

@@ -4,6 +4,7 @@
 {{- /* What should the player play when the visitor has not started anything? */ -}}
 {{- $context := dict "type" "all" -}}
 {{- $hasInline := $page.IsHome -}}
+{{- $pageTrackTitle := "" -}}
 
 {{- if and $page.IsPage (eq $page.Section "albums") -}}
   {{- $albumId := partial "music/album-id.html" $page -}}
@@ -13,7 +14,7 @@
       {{- $hasInline = true -}}
     {{- end -}}
   {{- end -}}
-{{- else if and $page.IsPage (or (eq $page.Section "lyrics") (eq $page.Section "tabs")) -}}
+{{- else if and $page.IsPage $page.Params.matching_album -}}
   {{- $albumId := $page.Params.matching_album -}}
   {{- with $albumId -}}{{- with index $library.byId . -}}
     {{- $album := . -}}
@@ -23,6 +24,7 @@
     {{- range $album.tracks -}}
       {{- if eq (partial "music/normalize-title.html" .title) $want -}}
         {{- $trackSrc = .src -}}
+        {{- $pageTrackTitle = .title -}}
       {{- end -}}
     {{- end -}}
     {{- if $trackSrc -}}
@@ -57,6 +59,9 @@
 
     {{ if $hasInline }}
       <button type="button" class="mp-link-btn" data-mp-show-inline>Show in page</button>
+    {{ end }}
+    {{ if $pageTrackTitle }}
+      <button type="button" class="mp-link-btn" data-mp-play-page-track hidden>Play “{{ $pageTrackTitle }}”</button>
     {{ end }}
     <span class="sr-only" data-mp-status role="status" aria-live="polite"></span>
   </div>

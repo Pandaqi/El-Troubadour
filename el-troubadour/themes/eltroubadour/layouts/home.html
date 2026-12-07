@@ -2,16 +2,17 @@
 
 <h1 class="sr-only">{{ .Site.Title }} — {{ .Site.Params.subtitle }}</h1>
 
-<a class="text-center color-copy text-decoration-none text-decoration-underline_hover" href="/albums/"><h2>Latest Albums</h2></a>
+<a class="text-center color-copy text-decoration-none text-decoration-underline-hover" href="/albums/"><h2>Latest Albums</h2></a>
 <p class="text-center">Makes music because he doesn't know what to do otherwise.</p>
 	
 <div class="display-grid gap-l grid-columns-two-flexible">
 	<!-- DISPLAY ACTUAL MUSIC/ALBUMS from the "albums" -->
 	<!-- These are REQUIRED to have an image and title -->
-	{{ range first 6 (where .Site.RegularPages "Section" "albums") }}
+	{{ range first 1 (where .Site.RegularPages "Section" "albums") }}
 		{{ partial "album-summary.html" . }}
 	{{ end }}
 </div>
+<p class="text-center"><a class="color-copy text-decoration-underline-hover" href="/albums/">See all albums →</a></p>
 
 {{ $library := partial "music/library.html" . }}
 {{ if gt (len $library.albums) 0 }}
@@ -20,23 +21,23 @@
 {{ partial "music/inline.html" (dict "queue" "all" "label" "El Troubadour Radio" "queueLabel" "Shuffled playlist") }}
 {{ end }}
 
-<a class="text-center color-copy text-decoration-none text-decoration-underline_hover" href="/blog/"><h2>News/Blog</h2></a>
+<a class="text-center color-copy text-decoration-none text-decoration-underline-hover" href="/blog/"><h2>News/Blog</h2></a>
 <p class="text-center">Writes about music whenever he's too tired to make it.</p>
 
 <div class="display-grid gap-m">
 	<!-- DISPLAY BLOG/NEWS POSTS from the "blog" -->
 	{{ range first 4 (where .Site.RegularPages "Section" "blog") }}
-		{{ partial "post-summary.html" . }}
+		{{ partial "post-summary.html" (dict "page" . "eager" false) }}
 	{{ end }}
 </div>
 
-<a class="text-center color-copy text-decoration-none text-decoration-underline_hover" href="/tabs/"><h2>Tabs</h2></a>
+<a class="text-center color-copy text-decoration-none text-decoration-underline-hover" href="/tabs/"><h2>Tabs</h2></a>
 <p class="text-center">Loves to share the lyrics and chords behind each song.</p>
 
 <div class="display-grid gap-m">
 	<!-- DISPLAY BLOG/NEWS POSTS from the "blog" -->
 	{{ range first 4 (where .Site.RegularPages "Section" "tabs") }}
-		{{ partial "post-summary.html" . }}
+		{{ partial "post-summary.html" (dict "page" . "eager" false) }}
 	{{ end }}
 </div>
 

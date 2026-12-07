@@ -28,7 +28,7 @@ Or use the widget below to listen to the album, right on this website.
 If you like what you hear, please consider supporting me by buying the album (or a track)! If you don't like what you hear, well, let me know, all feedback will help me improve.
 
 <p style="text-align: center;">
-	<iframe style="border: 0; width: 350px; height: 588px;" src="https://bandcamp.com/EmbeddedPlayer/album=2562548282/size=large/bgcol=ffffff/linkcol=0687f5/transparent=true/" seamless><a href="https://tiamo.bandcamp.com/album/dusk">Dusk by Tiamo, el Troubadour</a></iframe>
+	<iframe loading="lazy" title="Bandcamp album player" style="border: 0; width: 350px; height: 588px;" src="https://bandcamp.com/EmbeddedPlayer/album=2562548282/size=large/bgcol=ffffff/linkcol=0687f5/transparent=true/" seamless><a href="https://tiamo.bandcamp.com/album/dusk">Dusk by Tiamo, el Troubadour</a></iframe>
 </p>
 
 ## More Info

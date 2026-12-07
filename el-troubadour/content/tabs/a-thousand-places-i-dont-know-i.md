@@ -18,7 +18,7 @@ The only song of the album (including its part 2) that's not very angry or sad, 
 * **F\*** = 100010
 
 ## Intro
-![Intro pluckings tab](/tab_thousandplaces_part1.png)
+![Intro pluckings tab](/tab-thousand-places-part1.png)
 
 ## Verse 1
 &emsp;**Am**  

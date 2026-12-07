@@ -2,7 +2,7 @@
 title: "Keeping the Sunset on My Side"
 date: 2021-07-09T15:19:53+02:00
 draft: false
-image: keeping_the_sunset_cover.webp
+image: keeping-the-sunset-cover.webp
 album_border_color: "#8691A4"
 tags: ["Singer-Songwriter", "Guitar", "English", "Mini"]
 album_id: "keeping-the-sunset-on-my-side"
@@ -11,19 +11,19 @@ display_tabs: true
 # Optional: proper titles and ordering for the files in tracks/.
 # Files not listed here are still picked up automatically.
 tracks:
-  - file: "1. Keeping the Sunset.mp3"
+  - file: "01-keeping-the-sunset.mp3"
     title: "Keeping the Sunset"
-  - file: "2. Make Me Feel Wanted.mp3"
+  - file: "02-make-me-feel-wanted.mp3"
     title: "Make Me Feel Wanted"
-  - file: "3. There Is A Need.mp3"
+  - file: "03-there-is-a-need.mp3"
     title: "There Is a Need"
-  - file: "4. Dont Pretend.mp3"
+  - file: "04-dont-pretend.mp3"
     title: "Don't Pretend"
-  - file: "5. The Mighty King Still Runs.mp3"
+  - file: "05-the-mighty-king-still-runs.mp3"
     title: "The Mighty King Still Runs"
-  - file: "6. Walk Awhile With You.mp3"
+  - file: "06-walk-awhile-with-you.mp3"
     title: "Walk Awhile With You"
-  - file: "7. On My Side.mp3"
+  - file: "07-on-my-side.mp3"
     title: "On My Side"
 
 urls:
@@ -55,7 +55,7 @@ Or visit [Keeping the Sunset on my Side](https://distrokid.com/hyperfollow/tiamo
 Use the widget below to listen to the album, right on this website. If you like the music, support me by buying the album (on BandCamp), or streaming the music on your favourite streaming service!
 
 <div style="text-align:center;">
-	<iframe style="border: 0; width: 300px; height: 637px;" src="https://bandcamp.com/EmbeddedPlayer/album=1023145875/size=large/bgcol=ffffff/linkcol=0687f5/transparent=true/" seamless><a href="https://tiamo.bandcamp.com/album/keeping-the-sunset-on-my-side">Keeping the Sunset on my Side by Tiamo, el Troubadour</a></iframe>
+	<iframe loading="lazy" title="Bandcamp album player" style="border: 0; width: 300px; height: 637px;" src="https://bandcamp.com/EmbeddedPlayer/album=1023145875/size=large/bgcol=ffffff/linkcol=0687f5/transparent=true/" seamless><a href="https://tiamo.bandcamp.com/album/keeping-the-sunset-on-my-side">Keeping the Sunset on my Side by Tiamo, el Troubadour</a></iframe>
 </div>
 
 ## More Info

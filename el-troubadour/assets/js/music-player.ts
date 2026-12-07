@@ -1,5 +1,13 @@
 // Persistent music player for El Troubadour.
 // The playlist data is rendered into #mp-config by Hugo.
+//
+// Queue rules:
+// - A saved queue is restored exactly, including its shuffle order.
+// - The inline player on an album (or home/radio) owns that page's queue:
+//   its next/previous switches to that queue when another queue is active.
+// - A practice page for the currently playing song re-scopes playback to
+//   that single song, so it stops instead of continuing through the album.
+// - The floating dock always controls whichever queue is currently active.
 
 type RawTrack = { title: string; src: string };
 type RawAlbum = {
@@ -23,7 +31,7 @@ type PlayerContext = {
   trackSrc?: string;
 };
 type Config = { albums?: RawAlbum[]; context?: PlayerContext };
-type QueueType = "all" | "album";
+type QueueType = "all" | "album" | "track";
 type SavedState = {
   src: string;
   time: number;
@@ -31,7 +39,9 @@ type SavedState = {
   muted: boolean;
   playing: boolean;
   queueType: QueueType;
-  albumId?: string;
+  queue?: string[];
+  radio?: string[];
+  loop?: boolean;
 };
 
 const STORAGE_KEY = "el-troubadour-player-v1";
@@ -79,8 +89,15 @@ const loadSavedState = (): SavedState | null => {
       volume: Number.isFinite(volume) ? clamp(volume, 0, 1) : DEFAULT_VOLUME,
       muted: Boolean(parsed.muted),
       playing: Boolean(parsed.playing),
-      queueType: parsed.queueType === "all" ? "all" : "album",
-      albumId: typeof parsed.albumId === "string" ? parsed.albumId : undefined,
+      queueType:
+        parsed.queueType === "all" ? "all" : parsed.queueType === "track" ? "track" : "album",
+      queue: Array.isArray(parsed.queue)
+        ? parsed.queue.filter((src: unknown): src is string => typeof src === "string")
+        : [],
+      radio: Array.isArray(parsed.radio)
+        ? parsed.radio.filter((src: unknown): src is string => typeof src === "string")
+        : [],
+      loop: Boolean(parsed.loop),
     };
   } catch {
     return null;
@@ -126,7 +143,7 @@ export const initMusicPlayer = () => {
         albumTitle: album.title || "",
         albumUrl: album.url || "/albums/",
         cover: album.cover || "",
-        color: album.color || "#F3F3F3",
+        color: album.color || "",
       });
     }
   }
@@ -153,18 +170,45 @@ export const initMusicPlayer = () => {
   let queueType: QueueType = context.type === "all" ? "all" : "album";
   let startTime = 0;
   let autoplayOnLoad = false;
+  let loop = Boolean(saved && saved.loop);
   let playbackHasStarted = Boolean(saved && savedTrack && (saved.playing || saved.time > 0));
+
+  const resolveQueue = (srcs: string[] | undefined): Track[] => {
+    const tracks: Track[] = [];
+    const seen = new Set<string>();
+    for (const src of srcs || []) {
+      const track = allTracks.find((item) => item.src === src);
+      if (track && !seen.has(track.src)) {
+        seen.add(track.src);
+        tracks.push(track);
+      }
+    }
+    return tracks;
+  };
+
+  // Restore the exact saved queue, including its shuffle order. Rebuilding a
+  // fresh shuffle on every page load made "next" jump to a different song.
+  const savedQueue = saved ? resolveQueue(saved.queue) : [];
+  const savedRadio = saved ? resolveQueue(saved.radio) : [];
+  const radioQueue: Track[] =
+    savedRadio.length > 0
+      ? savedRadio
+      : saved && saved.queueType === "all" && savedQueue.length > 0
+        ? savedQueue
+        : shuffle(allTracks);
+  for (const track of allTracks) {
+    if (!radioQueue.some((item) => item.src === track.src)) {
+      radioQueue.push(track);
+    }
+  }
 
   const buildContextQueue = (): { tracks: Track[]; start: number; type: QueueType } => {
     if (context.type === "track" && context.trackSrc) {
       const track = allTracks.find((item) => item.src === context.trackSrc);
       if (track) {
-        const albumTracks = tracksForAlbum(track.albumId);
-        if (albumTracks.length) {
-          const trackIndex = albumTracks.findIndex((item) => item.src === track.src);
-          return { tracks: albumTracks, start: Math.max(0, trackIndex), type: "album" };
-        }
-        return { tracks: [track], start: 0, type: "album" };
+        // A lyrics/tabs page plays only its own song; it never runs on
+        // into the rest of the album unless the listener asks for it.
+        return { tracks: [track], start: 0, type: "track" };
       }
     }
     if (context.type === "album" && context.albumId) {
@@ -173,29 +217,55 @@ export const initMusicPlayer = () => {
         return { tracks: albumTracks, start: 0, type: "album" };
       }
     }
-    return { tracks: shuffle(allTracks), start: 0, type: "all" };
+    return { tracks: radioQueue, start: 0, type: "all" };
   };
 
-  if (saved && savedTrack && saved.playing) {
-    if (saved.queueType === "all") {
-      const shuffled = shuffle(allTracks);
-      const savedIndex = shuffled.findIndex((track) => track.src === savedTrack.src);
-      if (savedIndex > 0) {
-        const [track] = shuffled.splice(savedIndex, 1);
-        shuffled.unshift(track);
-      }
-      queue = shuffled;
+  const practiceTrack =
+    context.type === "track" && context.trackSrc
+      ? allTracks.find((track) => track.src === context.trackSrc)
+      : undefined;
+
+  if (saved && savedTrack && savedQueue.length) {
+    const pageOwnsCurrentTrack = practiceTrack?.src === savedTrack.src;
+    if (pageOwnsCurrentTrack) {
+      // Keep the song and its position, but make a practice page a one-song
+      // queue. This also fixes a radio song that was playing before the
+      // listener opened that song's lyrics/tabs page.
+      queue = [savedTrack];
       index = 0;
-      queueType = "all";
+      queueType = "track";
+    } else if (saved.queueType === "track") {
+      // Practice mode ends when its page is left: rejoin the page's natural
+      // queue without interrupting the song.
+      const parentTracks =
+        context.type === "album" && context.albumId
+          ? tracksForAlbum(context.albumId)
+          : context.type === "all"
+            ? radioQueue
+            : [];
+      const parentIndex = parentTracks.findIndex((track) => track.src === savedTrack.src);
+      if (parentIndex >= 0) {
+        queue = parentTracks;
+        index = parentIndex;
+        queueType = context.type === "album" ? "album" : "all";
+      } else {
+        queue = [savedTrack];
+        index = 0;
+        queueType = "track";
+      }
     } else {
-      const albumTracks = tracksForAlbum(savedTrack.albumId);
-      const trackIndex = albumTracks.findIndex((track) => track.src === savedTrack.src);
-      queue = albumTracks.length ? albumTracks : [savedTrack];
-      index = Math.max(0, trackIndex);
-      queueType = "album";
+      queue = savedQueue;
+      const savedIndex = queue.findIndex((track) => track.src === savedTrack.src);
+      if (savedIndex >= 0) {
+        index = savedIndex;
+      } else {
+        queue.unshift(savedTrack);
+        index = 0;
+      }
+      queueType = saved.queueType;
     }
     startTime = saved.time;
-    autoplayOnLoad = true;
+    autoplayOnLoad = saved.playing;
   } else {
     const built = buildContextQueue();
     queue = built.tracks;
@@ -277,9 +347,15 @@ export const initMusicPlayer = () => {
     }
 
     for (const root of all("[data-mp-root]")) {
-      if (track) {
+      if (track?.color) {
         root.style.setProperty("--mp-accent", track.color);
+      } else {
+        root.style.removeProperty("--mp-accent");
       }
+    }
+
+    for (const button of all<HTMLButtonElement>("[data-mp-play-page-track]")) {
+      button.hidden = !(context.type === "track" && context.trackSrc && (!track || track.src !== context.trackSrc));
     }
 
     updateMediaSession(track);
@@ -300,6 +376,15 @@ export const initMusicPlayer = () => {
     }
     for (const dock of all("[data-mp-dock]")) {
       dock.dataset.playing = playing ? "true" : "false";
+    }
+  };
+
+  const updateLoopUI = () => {
+    for (const button of all<HTMLButtonElement>("[data-mp-loop]")) {
+      button.dataset.loop = loop ? "on" : "off";
+      button.setAttribute("aria-pressed", loop ? "true" : "false");
+      button.setAttribute("aria-label", loop ? "Turn off repeat" : "Repeat current track");
+      button.setAttribute("title", loop ? "Repeat on" : "Repeat");
     }
   };
 
@@ -340,7 +425,7 @@ export const initMusicPlayer = () => {
         albumId = spec.slice("album:".length);
         items = tracksForAlbum(albumId);
       } else {
-        items = queue;
+        items = radioQueue;
       }
 
       list.textContent = "";
@@ -359,9 +444,10 @@ export const initMusicPlayer = () => {
         button.className = "mp-track";
         button.dataset.mpQueueIndex = String(trackIndex);
         if (albumId) {
-          button.dataset.mpAlbum = albumId;
+          button.dataset.mpQueueAlbum = albumId;
         }
-        button.setAttribute("aria-label", `Play ${track.title}`);
+        const trackNumber = String(trackIndex + 1).padStart(2, "0");
+        button.setAttribute("aria-label", `Play ${trackNumber} ${track.title}`);
 
         const number = document.createElement("span");
         number.className = "mp-track-num";
@@ -423,7 +509,9 @@ export const initMusicPlayer = () => {
         muted: audio.muted,
         playing: !audio.paused && !audio.ended,
         queueType,
-        albumId: track.albumId,
+        queue: queue.map((item) => item.src),
+        radio: radioQueue.map((item) => item.src),
+        loop,
       };
       sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
@@ -465,6 +553,13 @@ export const initMusicPlayer = () => {
   };
 
   const next = (autoplay = true) => {
+    if (!queue.length) {
+      return;
+    }
+    if (queue.length === 1) {
+      goTo(0, 0, autoplay);
+      return;
+    }
     goTo(index + 1, 0, autoplay);
   };
 
@@ -477,6 +572,58 @@ export const initMusicPlayer = () => {
       return;
     }
     goTo(index - 1, 0, true);
+  };
+
+  type QueueContext = { type: "all" } | { type: "album"; albumId: string };
+
+  const parseQueueContext = (value: string | undefined): QueueContext | null => {
+    if (!value) {
+      return null;
+    }
+    if (value === "all") {
+      return { type: "all" };
+    }
+    if (value.startsWith("album:")) {
+      const albumId = value.slice("album:".length);
+      return albumId ? { type: "album", albumId } : null;
+    }
+    return null;
+  };
+
+  const sameQueue = (a: Track[], b: Track[]) =>
+    a.length === b.length && a.every((track, i) => track.src === b[i].src);
+
+  const stepInContext = (button: HTMLElement, direction: "next" | "prev") => {
+    const queueContext = parseQueueContext(button.dataset.mpContextQueue);
+    if (!queueContext) {
+      direction === "next" ? next(true) : previous();
+      return;
+    }
+
+    const tracks =
+      queueContext.type === "all" ? radioQueue : tracksForAlbum(queueContext.albumId);
+    if (!tracks.length) {
+      return;
+    }
+
+    // Controls inside an inline player act on that player's queue. The dock
+    // has no data-mp-context-queue, so it keeps controlling the active queue.
+    if (!sameQueue(queue, tracks) || queueType !== queueContext.type) {
+      const currentSrc = current()?.src;
+      const found = currentSrc
+        ? tracks.findIndex((track) => track.src === currentSrc)
+        : -1;
+      queue = tracks;
+      queueType = queueContext.type;
+      if (found < 0) {
+        goTo(0, 0, true);
+        return;
+      }
+      index = found;
+      saveState();
+    }
+
+    direction === "next" ? next(true) : previous();
   };
 
   const togglePlay = () => {
@@ -504,20 +651,13 @@ export const initMusicPlayer = () => {
   let dockOpen = false;
   let inlineDismissed = false;
   let inlineWasVisible = false;
-
-  const inlineInView = () => {
-    if (!inline || inlineDismissed || inline.hidden) {
-      return false;
-    }
-    const rect = inline.getBoundingClientRect();
-    return rect.bottom > 0 && rect.top < window.innerHeight;
-  };
+  let inlineVisible = Boolean(inline);
 
   const syncDock = () => {
     if (!dock) {
       return;
     }
-    const visible = inlineInView();
+    const visible = inlineVisible && Boolean(inline) && !inlineDismissed && !inline?.hidden;
     if (visible) {
       inlineWasVisible = true;
     }
@@ -529,10 +669,6 @@ export const initMusicPlayer = () => {
 
     dock.hidden = !(shouldShow || dockOpen);
     dock.dataset.open = dockOpen ? "true" : "false";
-    const fab = dock.querySelector<HTMLElement>("[data-mp-fab]");
-    if (fab) {
-      fab.setAttribute("aria-expanded", dockOpen ? "true" : "false");
-    }
     for (const fab of all("[data-mp-fab]")) {
       fab.setAttribute("aria-expanded", dockOpen ? "true" : "false");
     }
@@ -570,10 +706,25 @@ export const initMusicPlayer = () => {
 
   if (inline) {
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(() => syncDock(), { threshold: [0, 0.01] });
+      const observer = new IntersectionObserver(
+        (entries) => {
+          inlineVisible = entries.some((entry) => entry.isIntersecting);
+          syncDock();
+        },
+        { threshold: [0, 0.01] },
+      );
       observer.observe(inline);
+    } else {
+      window.addEventListener(
+        "scroll",
+        () => {
+          const rect = inline.getBoundingClientRect();
+          inlineVisible = rect.bottom > 0 && rect.top < window.innerHeight;
+          syncDock();
+        },
+        { passive: true },
+      );
     }
-    window.addEventListener("scroll", syncDock, { passive: true });
     window.addEventListener("resize", syncDock);
   }
 
@@ -587,27 +738,62 @@ export const initMusicPlayer = () => {
     const playButton = target.closest<HTMLElement>("[data-mp-play]");
     if (playButton) {
       const contextAlbum = playButton.dataset.mpContextAlbum || "";
-      const track = current();
-      if (contextAlbum && track && track.albumId !== contextAlbum) {
+      if (contextAlbum) {
         const albumTracks = tracksForAlbum(contextAlbum);
         if (albumTracks.length) {
-          queue = albumTracks;
+          const track = current();
+          const albumIndex = track
+            ? albumTracks.findIndex((albumTrack) => albumTrack.src === track.src)
+            : -1;
+          if (albumIndex < 0) {
+            queue = albumTracks;
+            index = 0;
+            queueType = "album";
+            goTo(0, 0, true);
+            return;
+          }
+          // Pressing play on an album page always makes that album the
+          // active queue, even if the same song arrived via the radio.
+          if (!sameQueue(queue, albumTracks) || queueType !== "album") {
+            queue = albumTracks;
+            index = albumIndex;
+            queueType = "album";
+            saveState();
+          }
+        }
+      }
+      togglePlay();
+      return;
+    }
+
+    const nextButton = target.closest<HTMLElement>("[data-mp-next]");
+    if (nextButton) {
+      stepInContext(nextButton, "next");
+      return;
+    }
+    const previousButton = target.closest<HTMLElement>("[data-mp-prev]");
+    if (previousButton) {
+      stepInContext(previousButton, "prev");
+      return;
+    }
+    if (target.closest("[data-mp-play-page-track]")) {
+      if (context.type === "track" && context.trackSrc) {
+        const pageTrack = allTracks.find((track) => track.src === context.trackSrc);
+        if (pageTrack) {
+          queue = [pageTrack];
           index = 0;
-          queueType = "album";
+          queueType = "track";
           goTo(0, 0, true);
         }
-      } else {
-        togglePlay();
       }
       return;
     }
 
-    if (target.closest("[data-mp-next]")) {
-      next(true);
-      return;
-    }
-    if (target.closest("[data-mp-prev]")) {
-      previous();
+    if (target.closest("[data-mp-loop]")) {
+      loop = !loop;
+      updateLoopUI();
+      saveState();
+      setStatus(loop ? "Repeat is on. This track will play again." : "Repeat is off.");
       return;
     }
     if (target.closest("[data-mp-mute]")) {
@@ -637,7 +823,7 @@ export const initMusicPlayer = () => {
     const row = target.closest<HTMLElement>("[data-mp-queue-index]");
     if (row) {
       const rowIndex = Number(row.dataset.mpQueueIndex);
-      const albumId = row.dataset.mpAlbum || "";
+      const albumId = row.dataset.mpQueueAlbum || "";
       if (!Number.isFinite(rowIndex)) {
         return;
       }
@@ -650,7 +836,9 @@ export const initMusicPlayer = () => {
         index = rowIndex;
         queueType = "album";
         goTo(rowIndex, 0, true);
-      } else if (queue[rowIndex]) {
+      } else if (radioQueue[rowIndex]) {
+        queue = radioQueue;
+        queueType = "all";
         goTo(rowIndex, 0, true);
       }
     }
@@ -690,6 +878,7 @@ export const initMusicPlayer = () => {
 
   audio.addEventListener("play", () => {
     updatePlayingUI();
+    syncDock();
     saveThrottled();
     const track = current();
     setStatus(track ? `Playing ${track.title}` : "");
@@ -698,7 +887,26 @@ export const initMusicPlayer = () => {
     updatePlayingUI();
     saveState();
   });
-  audio.addEventListener("ended", () => next(true));
+  audio.addEventListener("ended", () => {
+    if (loop) {
+      seekTo(0);
+      audio.play().catch((error: any) => {
+        if (!error || error.name !== "NotAllowedError") {
+          setStatus("This track could not be played.");
+        }
+        updatePlayingUI();
+      });
+      return;
+    }
+    if (queueType === "track") {
+      // A practice page stops when its song is over instead of moving on.
+      seekTo(0);
+      updatePlayingUI();
+      saveState();
+      return;
+    }
+    next(true);
+  });
   audio.addEventListener("timeupdate", () => {
     updateTimeUI();
     saveThrottled();
@@ -750,6 +958,7 @@ export const initMusicPlayer = () => {
   updateVolumeUI();
   updateTimeUI();
   updatePlayingUI();
+  updateLoopUI();
   syncDock();
 
   if (startTime > 0 || autoplayOnLoad) {
@@ -764,6 +973,7 @@ export const initMusicPlayer = () => {
           saveState();
         });
       }
+      renderQueue();
     }
   }
 };

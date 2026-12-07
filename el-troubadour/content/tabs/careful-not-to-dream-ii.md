@@ -17,7 +17,7 @@ I want to say this song is more hopeful and soothing. It pretends to be, though.
 * **Gsus2** = 302000
 
 ## Intro
-![How to pluck the intro melody on guitar](/tab_carefulnottodream_part2.png)
+![How to pluck the intro melody on guitar](/tab-careful-not-to-dream-part2.png)
 
 ## Verse 1
 **D**&emsp;&emsp;&emsp;_(Dsus2 -> Dsus4 -> D)_  

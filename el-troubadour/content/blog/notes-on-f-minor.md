@@ -2,7 +2,7 @@
 title: "Notes on F Minor"
 date: 2021-05-25T22:45:00+02:00
 draft: false
-image: "composition_in_f_minor.jpg"
+image: "composition-in-f-minor.webp"
 tags: ["Album Diary"]
 include_toc: true
 ---

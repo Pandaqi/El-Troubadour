@@ -2,7 +2,7 @@
 title: "Don't Give Me Up"
 date: 2022-02-19T15:19:53+02:00
 draft: false
-image: "dont_give_me_up.webp"
+image: "dont-give-me-up.webp"
 album_border_color: "#21a609"
 tags: ["Singer-Songwriter", "Guitar", "English", "Mini", "Piano"]
 album_id: "dont give me up"

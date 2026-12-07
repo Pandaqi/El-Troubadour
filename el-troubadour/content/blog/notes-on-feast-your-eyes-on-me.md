@@ -3,7 +3,7 @@ title: "Notes on 'Feast your Eyes on Me'"
 date: 2022-01-24T19:30:33+02:00
 draft: false
 
-image: "feast_your_eyes_on_me.webp"
+image: "feast-your-eyes-on-me.webp"
 tags: ["Album Diary"]
 include_toc: true
 ---

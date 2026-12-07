@@ -2,11 +2,11 @@
 <h1 class="blog-heading">{{ .Title }}</h1>
 	
 	<div class="display-grid gap-m">
-		{{ range .Paginator.Pages }}
-			{{ if eq .Section "albums" }}
-				{{ partial "album-summary.html" . }}
+		{{ range $i, $page := .Paginator.Pages }}
+			{{ if eq $page.Section "albums" }}
+				{{ partial "album-summary.html" $page }}
 			{{ else }}
-				{{ partial "post-summary.html" . }}
+				{{ partial "post-summary.html" (dict "page" $page "eager" (lt $i 3)) }}
 			{{ end }}
 		{{ end }}
 	</div>

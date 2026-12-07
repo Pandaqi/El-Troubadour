@@ -1,7 +1,7 @@
 ---
 title: "Don't Forget Me"
 date: 2026-09-15T15:19:53+02:00
-image: "dont_forget_me.webp"
+image: "dont-forget-me.webp"
 album_border_color: "#221502"
 tags: ["Singer-Songwriter", "Guitar", "Piano", "English", "Mini"]
 album_id: "dont-forget-me"

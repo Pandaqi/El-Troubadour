@@ -1,0 +1,239 @@
+// Design tokens for El Troubadour.
+//
+// This is the only file that may contain raw design values (colours, sizes,
+// spacing, radii, shadows, timings). Everything in style.scss composes these
+// variables or the utilities built from them.
+//
+// Naming: $category-role-variant. Component sizes live under $size-*, the
+// generic spacing scale under $space-*, and the t-shirt scales under
+// $font-size-* and $corner-radius-*.
+
+// Breakpoints are Sass values because media queries cannot read CSS variables.
+$breakpoint-mobile: 500px;
+
+// ---------------------------------------------------------------------------
+// Colour
+// ---------------------------------------------------------------------------
+$color-ink: #232120;
+$color-paper: #F3F3F3;
+$color-black: #000;
+$color-text-white: #fff;
+$color-remark: #CCC;
+$color-example: #999;
+$color-shadow-warm: #321;
+$color-transparent: transparent;
+
+$color-tag-red: oklch(0.8 0.1 0);
+$color-tag-orange: oklch(0.8 0.1 40);
+$color-tag-yellow: oklch(0.8 0.1 80);
+$color-tag-lime: oklch(0.8 0.1 120);
+$color-tag-turquoise: oklch(0.8 0.1 160);
+$color-tag-cyan: oklch(0.8 0.1 200);
+$color-tag-blue: oklch(0.8 0.1 240);
+$color-tag-purple: oklch(0.8 0.1 280);
+$color-tag-pink: oklch(0.8 0.1 320);
+
+$color-summary-misc: oklch(0.8 0.1 80);
+$color-summary-misc-hover: oklch(0.8 0.1 20);
+$color-summary-tab: oklch(0.8 0.1 150);
+$color-summary-tab-hover: oklch(0.8 0.1 180);
+
+// Player colour tokens are also exposed as CSS custom properties so the
+// per-album accent can be changed at runtime.
+$color-player-bg: $color-ink;
+$color-player-fg: $color-paper;
+$color-player-accent: $color-paper;
+$color-player-muted: rgba(243, 243, 243, 0.66);
+$color-player-cover-bg: rgba(243, 243, 243, 0.12);
+$color-player-button-hover: rgba(243, 243, 243, 0.14);
+$color-player-track-hover: rgba(243, 243, 243, 0.1);
+$color-player-track-active: rgba(243, 243, 243, 0.16);
+$color-player-loop-active: rgba(243, 243, 243, 0.18);
+$color-player-divider: rgba(243, 243, 243, 0.16);
+$color-player-inline-shadow: rgba(35, 33, 32, 0.25);
+$color-player-panel-shadow: rgba(0, 0, 0, 0.4);
+$color-player-fab-shadow: rgba(0, 0, 0, 0.35);
+
+// ---------------------------------------------------------------------------
+// Asset references
+// ---------------------------------------------------------------------------
+$asset-background: url(bg-pattern.webp);
+$asset-header: url(header.webp);
+$asset-header-truncated: url(header-truncated.webp);
+$asset-footer: url(footer.webp);
+$asset-sheet-music: url(sheet-music.webp);
+$asset-icons: url(icons.webp);
+$asset-platform-icons: url(music-platform-icons.webp);
+
+$font-file-header-bold: url('fonts/amatic-sc-bold.woff2');
+$font-file-header-regular: url('fonts/amatic-sc-regular.woff2');
+$font-file-body-regular: url('fonts/kreon-regular.woff2');
+$font-file-body-bold: url('fonts/kreon-bold.woff2');
+
+// ---------------------------------------------------------------------------
+// Typography
+// ---------------------------------------------------------------------------
+$font-header: "Amatic SC";
+$font-body: "Kreon";
+$font-header-fallback: Arial, cursive;
+$font-body-fallback: Calibri, serif;
+
+$font-weight-light: 300;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+$font-weight-black: 900;
+$font-weight-heading: bold;
+
+$font-size-xs: 12px;
+$font-size-s: 14px;
+$font-size-compact: 15px;
+$font-size-m: 16px;
+$font-size-l: 20px;
+$font-size-xl: 24px;
+$font-size-2xl: 30px;
+$font-size-3xl: 32px;
+$font-size-4xl: 42px;
+$font-size-header-fluid: clamp(16px, 4.2vw, 2em);
+
+$line-height-none: 1;
+$line-height-tight: 1.1;
+$line-height-title: 1.25;
+$line-height-body: 1.35;
+$line-height-tab: 20px;
+$letter-spacing-wide: 0.06em;
+$text-decoration-thickness: 2px;
+
+// ---------------------------------------------------------------------------
+// Spacing scale
+// ---------------------------------------------------------------------------
+$space-0: 0;
+$space-1: 1px;
+$space-2: 2px;
+$space-3: 3px;
+$space-4: 4px;
+$space-5: 5px;
+$space-6: 6px;
+$space-8: 8px;
+$space-10: 10px;
+$space-12: 12px;
+$space-14: 14px;
+$space-15: 15px;
+$space-16: 16px;
+$space-20: 20px;
+$space-25: 25px;
+$space-37: 37px;
+$space-50: 50px;
+$space-60: 60px;
+$space-half-em: 0.5em;
+
+$space-negative-1: -1px;
+$space-negative-13: -13px;
+$space-negative-35: -35px;
+$space-negative-150: -150px;
+$space-negative-300: -300px;
+
+// ---------------------------------------------------------------------------
+// Corner radii
+// ---------------------------------------------------------------------------
+$corner-radius-xs: 3px;
+$corner-radius-s: 5px;
+$corner-radius-m: 6px;
+$corner-radius-l: 10px;
+$corner-radius-xl: 12px;
+$corner-radius-round: 50%;
+
+// ---------------------------------------------------------------------------
+// Sizes
+// ---------------------------------------------------------------------------
+$size-full: 100%;
+$size-viewport-width: 100vw;
+$size-viewport-height: 100vh;
+$size-grid-fraction: 1fr;
+$ratio-square: 1;
+
+$size-block-max: 430px;
+$size-min-width-m: 200px;
+$size-max-width-s: 175px;
+$size-max-width-l: 500px;
+$size-grid-min: 220px;
+$size-main-heading-max: 350px;
+
+$size-height-xxs: 50px;
+$size-height-s: 200px;
+$size-height-sm: 275px;
+$size-height-m: 350px;
+$size-height-l: 500px;
+$size-header-nav-min: 50px;
+
+$size-sheet-music-width: 680px;
+$size-sheet-music-height: 54px;
+
+$size-icon: 30px;
+$size-icon-sprite: 400%;
+$size-icon-offset: -30px;
+
+$size-album-link: 60px;
+$size-album-link-sprite: 800%;
+$size-album-link-offset: -60px;
+
+$size-player-cover: 52px;
+$size-player-cover-dock: 44px;
+$size-player-button: 38px;
+$size-player-button-play: 46px;
+$size-player-button-small: 32px;
+$size-player-icon: 20px;
+$size-player-icon-play: 24px;
+$size-player-icon-small: 18px;
+$size-player-panel: 340px;
+$size-player-panel-gutter: 24px;
+$size-player-panel-offset: 32px;
+$size-player-range: 64px;
+$size-player-range-mobile: 54px;
+$size-player-queue-max: 220px;
+$size-player-fab: 56px;
+$size-player-fab-icon: 26px;
+$size-player-fab-dot: 8px;
+$size-player-fab-dot-offset: 7px;
+$size-track-number: 2ch;
+
+$size-skip-link-top: -100px;
+$size-sr-only: 1px;
+$size-focus-outline: 3px;
+$size-focus-offset: 3px;
+
+$clip-hidden: rect(0, 0, 0, 0);
+$clip-path-hidden: inset(50%);
+
+// ---------------------------------------------------------------------------
+// Borders, effects, layers
+// ---------------------------------------------------------------------------
+$border-width: 1px;
+$border-divider: $border-width solid $color-player-divider;
+
+$shadow-inset: inset 0 0 50px $color-black;
+$filter-brighten: drop-shadow(0 2px 2px $color-black) brightness(120%);
+$filter-tag: drop-shadow(0 2px 2px $color-black);
+$filter-link: drop-shadow(0 2px 2px $color-ink);
+$filter-album-link: drop-shadow(0 2px 2px $color-shadow-warm);
+$shadow-player-inline: 0 3px 14px $color-player-inline-shadow;
+$shadow-player-panel: 0 10px 30px $color-player-panel-shadow;
+$shadow-player-fab: 0 4px 16px $color-player-fab-shadow;
+
+$transform-popup: scale(1.25);
+$transform-album-link: scale(1.2);
+$transform-button-active: scale(0.94);
+$transform-button-play: scale(1.05);
+$transform-fab: scale(1.06);
+
+$transition-interactive: background-color 0.2s, filter 0.2s, transform 0.2s;
+$transition-opacity: opacity 0.2s;
+
+$opacity-none: 0;
+$opacity-muted: 0.5;
+$opacity-caption: 0.8;
+$opacity-full: 1;
+
+$z-index-below: -1;
+$z-index-base: 0;
+$z-index-dock: 120;
+$z-index-skip-link: 300;

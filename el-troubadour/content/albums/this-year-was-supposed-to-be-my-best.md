@@ -2,7 +2,7 @@
 title: "This Year was Supposed to be my Best"
 date: 2021-12-31T15:19:53+02:00
 draft: false
-image: "this_year.webp"
+image: "this-year.webp"
 album_border_color: "#030E29"
 tags: ["English", "Single", "Christmas"]
 album_id: "this-year-was-supposed-to-be-my-best"

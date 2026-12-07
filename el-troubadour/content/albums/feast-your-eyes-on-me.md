@@ -2,7 +2,7 @@
 title: "Feast Your Eyes On Me"
 date: 2022-01-13T15:19:53+02:00
 draft: false
-image: "feast_your_eyes_on_me.webp"
+image: "feast-your-eyes-on-me.webp"
 album_border_color: "#052820"
 tags: ["Singer-Songwriter", "Guitar", "English", "Mini", "Piano"]
 album_id: "feast-your-eyes-on-me"
@@ -37,7 +37,7 @@ Or visit [Feast Your Eyes on Me](https://distrokid.com/hyperfollow/tiamoeltrouba
 Use the widget below to listen to the album, right on this website. If you like the music, support me by buying the album (on BandCamp), or streaming the music on your favourite streaming service!
 
 <div style="text-align:center;">
-	<iframe style="border: 0; width: 300px; height: 637px;" src="https://bandcamp.com/EmbeddedPlayer/album=98387909/size=large/bgcol=ffffff/linkcol=0687f5/transparent=true/" seamless><a href="https://tiamo.bandcamp.com/album/feast-your-eyes-on-me">Feast Your Eyes on Me by Tiamo, el Troubadour</a></iframe>
+	<iframe loading="lazy" title="Bandcamp album player" style="border: 0; width: 300px; height: 637px;" src="https://bandcamp.com/EmbeddedPlayer/album=98387909/size=large/bgcol=ffffff/linkcol=0687f5/transparent=true/" seamless><a href="https://tiamo.bandcamp.com/album/feast-your-eyes-on-me">Feast Your Eyes on Me by Tiamo, el Troubadour</a></iframe>
 </div>
 
 ## More Info
