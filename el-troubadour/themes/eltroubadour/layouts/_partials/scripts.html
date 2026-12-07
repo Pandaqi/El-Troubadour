@@ -1,0 +1,3 @@
+{{- /* The one script bundle for every page; cached so esbuild runs once per build. */ -}}
+{{- $options := dict "targetPath" "js/main.bundle.js" -}}
+{{- return (resources.Get "js/main.ts" | js.Build $options | minify | fingerprint "sha256") -}}

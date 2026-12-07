@@ -39,7 +39,7 @@
 
 {{- if and $page.IsPage (eq $page.Section "albums") -}}
   {{- $albumId := partial "music/album-id.html" $page -}}
-  {{- $library := partial "music/library.html" $page -}}
+  {{- $library := partialCached "music/library.html" $page "music-library" -}}
   {{- $album := dict
     "@type" "MusicAlbum"
     "@id" (printf "%s#album" $page.Permalink)

@@ -13,7 +13,7 @@
     {{ partial "tag-list-container.html" (dict "context" . "links" true) }}
 
 	{{ if eq .Section "albums" }}
-		{{ $library := partial "music/library.html" . }}
+		{{ $library := partialCached "music/library.html" . "music-library" }}
 		{{ $albumId := partial "music/album-id.html" . }}
 		{{ with $albumId }}{{ with index $library.byId . }}
 			<h2>Play the Album</h2>

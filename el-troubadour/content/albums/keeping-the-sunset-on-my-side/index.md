@@ -11,19 +11,19 @@ display_tabs: true
 # Optional: proper titles and ordering for the files in tracks/.
 # Files not listed here are still picked up automatically.
 tracks:
-  - file: "01-keeping-the-sunset.mp3"
+  - file: "01-keeping-the-sunset.webm"
     title: "Keeping the Sunset"
-  - file: "02-make-me-feel-wanted.mp3"
+  - file: "02-make-me-feel-wanted.webm"
     title: "Make Me Feel Wanted"
-  - file: "03-there-is-a-need.mp3"
+  - file: "03-there-is-a-need.webm"
     title: "There Is a Need"
-  - file: "04-dont-pretend.mp3"
+  - file: "04-dont-pretend.webm"
     title: "Don't Pretend"
-  - file: "05-the-mighty-king-still-runs.mp3"
+  - file: "05-the-mighty-king-still-runs.webm"
     title: "The Mighty King Still Runs"
-  - file: "06-walk-awhile-with-you.mp3"
+  - file: "06-walk-awhile-with-you.webm"
     title: "Walk Awhile With You"
-  - file: "07-on-my-side.mp3"
+  - file: "07-on-my-side.webm"
     title: "On My Side"
 
 urls:

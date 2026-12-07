@@ -1,0 +1,3 @@
+{{- /* The one stylesheet for every page; cached so Sass runs once per build. */ -}}
+{{- $options := dict "targetPath" "css/style.css" "outputStyle" "compressed" "transpiler" "dartsass" -}}
+{{- return (resources.Get "sass/style.scss" | css.Sass $options | minify | fingerprint "sha256") -}}

@@ -23,6 +23,8 @@
 
   {{ partial "music/controls.html" (dict "contextAlbum" $contextAlbum "queue" $queue) }}
 
+  <p class="mp-unsupported" data-mp-unsupported>This browser can't play the audio on this site, which is Opus in WebM. It works in Chrome, Firefox, Edge and Safari 17.4 or newer.</p>
+
   <div class="mp-queue-wrap">
     <div class="mp-queue-label">{{ $queueLabel }}</div>
     <ol class="mp-queue" data-mp-queue-list></ol>

@@ -1,0 +1,12 @@
+# Cloudflare Pages headers. Fingerprinted build assets never change in place.
+/css/style.min.*.css
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/main.bundle.min.*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cloudflare labels .webm as video; Safari needs audio/webm in an <audio> tag.
+/albums/:album/tracks/*.webm
+  Content-Type: audio/webm

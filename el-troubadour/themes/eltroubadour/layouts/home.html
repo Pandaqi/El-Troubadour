@@ -14,7 +14,7 @@
 </div>
 <p class="text-center"><a class="color-copy text-decoration-underline-hover" href="/albums/">See all albums →</a></p>
 
-{{ $library := partial "music/library.html" . }}
+{{ $library := partialCached "music/library.html" . "music-library" }}
 {{ if gt (len $library.albums) 0 }}
 <h2 class="text-center">Radio</h2>
 <p class="text-center">A random shuffle through every song I've put on this site.</p>

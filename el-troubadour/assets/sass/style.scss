@@ -984,6 +984,37 @@ h1 {
 	color: var(--mp-muted);
 }
 
+.mp-unsupported
+{
+	display: none;
+	margin: $space-8 $space-0;
+	font-size: $font-size-s;
+	color: var(--mp-muted);
+}
+
+.mp[data-mp-unsupported="true"] .mp-unsupported
+{
+	display: block;
+}
+
+.mp[data-mp-unsupported="true"] .mp-now
+{
+	display: none;
+}
+
+.mp[data-mp-unsupported="true"] .mp-head
+{
+	justify-content: flex-end;
+}
+
+.mp[data-mp-unsupported="true"] .mp-seek-wrap,
+.mp[data-mp-unsupported="true"] .mp-controls,
+.mp[data-mp-unsupported="true"] .mp-queue-wrap,
+.mp[data-mp-unsupported="true"] .mp-link-btn
+{
+	display: none;
+}
+
 .mp-dock
 {
 	position: fixed;

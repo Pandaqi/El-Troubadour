@@ -1,0 +1,7 @@
+{{- /*
+  Publishes the whole album/track library once as /music/library.json.
+  Pages stay small: the player fetches this file instead of every page
+  carrying a copy of the library in its HTML.
+*/ -}}
+{{- $library := partialCached "music/library.html" . "music-library" -}}
+{{- return (resources.FromString "music/library.json" (jsonify $library)).RelPermalink -}}

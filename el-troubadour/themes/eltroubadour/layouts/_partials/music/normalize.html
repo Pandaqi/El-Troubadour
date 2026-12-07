@@ -5,7 +5,7 @@
 {{- $s := . | default "" -}}
 {{- $s = lower $s -}}
 {{- $s = path.Base $s -}}
-{{- $s = replaceRE "\\.(mp3|m4a|ogg|oga|opus|wav|flac|aac|weba)$" "" $s -}}
+{{- $s = replaceRE "\\.(webm|opus|ogg|oga|mp3|m4a|aac|wav|flac)$" "" $s -}}
 {{- $s = replaceRE "^[0-9]+[ ._-]*" "" $s -}}
 {{- $s = replaceRE "[^a-z0-9]" "" $s -}}
 {{- return $s -}}

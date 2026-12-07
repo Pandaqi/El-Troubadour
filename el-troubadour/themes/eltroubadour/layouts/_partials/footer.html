@@ -15,6 +15,5 @@
 </footer>
 
 <!--- Load the tiny bit of JS that this website needs --->
-{{ $build_options := dict "targetPath" "js/main.bundle.js" -}}
-{{ $js := resources.Get "js/main.ts" | js.Build $build_options | resources.Minify | fingerprint "sha256" }}
+{{ $js := partialCached "scripts.html" . }}
 <script src="{{ $js.RelPermalink }}" async defer></script>

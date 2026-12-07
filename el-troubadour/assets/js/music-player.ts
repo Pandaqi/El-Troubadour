@@ -30,7 +30,6 @@ type PlayerContext = {
   albumId?: string;
   trackSrc?: string;
 };
-type Config = { albums?: RawAlbum[]; context?: PlayerContext };
 type QueueType = "all" | "album" | "track";
 type SavedState = {
   src: string;
@@ -104,26 +103,45 @@ const loadSavedState = (): SavedState | null => {
   }
 };
 
-export const initMusicPlayer = () => {
-  const configElement = document.getElementById("mp-config");
+export const initMusicPlayer = async () => {
+  const contextElement = document.getElementById("mp-context");
+  const dockElement = document.querySelector<HTMLElement>("[data-mp-dock]");
   const audio = document.querySelector<HTMLAudioElement>("[data-mp-audio]");
-  if (!configElement || !audio) {
+  const libraryUrl = dockElement?.dataset.mpLibrary;
+  if (!audio || !libraryUrl) {
     return;
   }
 
-  let config: Config;
+  // Every track is WebM Opus. Browsers that cannot decode it get a plain
+  // explanation instead of controls that would silently do nothing.
+  if (audio.canPlayType('audio/webm; codecs="opus"') === "") {
+    for (const root of all("[data-mp-root]")) {
+      root.dataset.mpUnsupported = "true";
+    }
+  }
+
+  // The library is one shared file, so pages stay small as albums grow.
+  let albums: RawAlbum[] = [];
   try {
-    const raw = configElement.textContent || "{}";
-    const parsed = JSON.parse(raw);
-    config = typeof parsed === "string" ? JSON.parse(parsed) : parsed;
+    const response = await fetch(libraryUrl);
+    if (!response.ok) {
+      return;
+    }
+    const data = await response.json();
+    albums = Array.isArray(data?.albums) ? data.albums : [];
   } catch {
     return;
   }
-  if (!config || typeof config !== "object") {
-    return;
-  }
 
-  const albums: RawAlbum[] = Array.isArray(config.albums) ? config.albums : [];
+  let context: PlayerContext = { type: "all" };
+  try {
+    const parsed = JSON.parse(contextElement?.textContent || "{}");
+    if (parsed && typeof parsed === "object" && typeof parsed.type === "string") {
+      context = parsed;
+    }
+  } catch {
+    // Fall back to the radio queue.
+  }
   const albumById = new Map<string, RawAlbum>();
   const allTracks: Track[] = [];
 
@@ -162,8 +180,6 @@ export const initMusicPlayer = () => {
 
   const saved = loadSavedState();
   const savedTrack = saved ? allTracks.find((track) => track.src === saved.src) : undefined;
-  const context: PlayerContext =
-    config.context && typeof config.context === "object" ? config.context : { type: "all" };
 
   let queue: Track[] = [];
   let index = 0;

@@ -35,11 +35,12 @@
   {{- end -}}{{- end -}}
 {{- end -}}
 
-{{- $config := dict "albums" $library.albums "context" $context -}}
-<script type="application/json" id="mp-config">{{ $config | jsonify | safeJS }}</script>
+{{- /* Only this page's context is inline; the album list is one shared file. */ -}}
+{{- $libraryURL := partialCached "music/library-json.html" . "music-library-json" -}}
+<script type="application/json" id="mp-context">{{ $context | jsonify | safeJS }}</script>
 <audio data-mp-audio preload="none"></audio>
 
-<div class="mp mp-dock" data-mp-root data-mp-dock data-open="false" hidden>
+<div class="mp mp-dock" data-mp-root data-mp-dock data-mp-library="{{ $libraryURL }}" data-open="false" hidden>
   <div class="mp-panel" id="mp-panel" role="region" aria-label="Music player">
     <div class="mp-head">
       <div class="mp-now">
@@ -54,6 +55,8 @@
         {{ partial "music/icon.html" "close" }}
       </button>
     </div>
+
+    <p class="mp-unsupported" data-mp-unsupported>This browser can't play the audio on this site, which is Opus in WebM. It works in Chrome, Firefox, Edge and Safari 17.4 or newer.</p>
 
     {{ partial "music/controls.html" (dict) }}
 
