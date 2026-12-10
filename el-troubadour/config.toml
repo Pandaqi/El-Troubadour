@@ -2,7 +2,7 @@ baseurl         = "https://music.tiamopastoor.com"
 theme           = "eltroubadour"
 enableRobotsTXT = true
 title       	= "Tiamo El Troubadour"
-languageCode    = "en-US"
+locale          = "en-US"
 summaryLength 	= 18
 
 [pagination]
